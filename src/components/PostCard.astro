@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, formatDate } from '../lib/site';
+interface Props { post: CollectionEntry<'posts'>; excerpt?: boolean }
+const { post, excerpt = false } = Astro.props;
+const d = post.data;
+---
+<a class="post-card" href={url(`post/${d.slug}`)}>
+  {d.cover
+    ? <img src={url(d.cover)} alt="" loading="lazy" width="640" height="360" />
+    : <div class="post-card-blank" aria-hidden="true"></div>}
+  <span class="quiet" style="font-size:13px">{formatDate(d.date)}{d.read_time ? ` · ${d.read_time} read` : ''}</span>
+  <strong>{d.title}</strong>
+  {excerpt && d.description && <span class="post-card-excerpt">{d.description}</span>}
+</a>
+<style>
+  .post-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 10px; }
+  .post-card img, .post-card-blank { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; border-radius: 12px; background: #13262b; border: 1px solid var(--line); }
+  .post-card strong { font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .post-card:hover strong { color: var(--teal-hover); }
+  .post-card-excerpt { font-size: 15px; line-height: 1.55; color: var(--ink-quiet); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

@@ -1,0 +1,22 @@
+---
+import { getEntry } from 'astro:content';
+import { url, inline } from '../lib/site';
+const footer = await getEntry('pages', 'post-footer');
+const a = (footer?.data as any)?.author ?? {};
+---
+<aside class="author card" aria-label="About the author">
+  <img src={url(a.photo || 'images/raz.jpg')} alt={a.name} width="84" height="84" />
+  <div>
+    <p class="eyebrow" style="color:var(--ink-quiet)">{a.label}</p>
+    <p class="display" style="margin:4px 0 8px;font-size:22px">{a.name}</p>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink-soft)" set:html={inline(a.bio)} />
+    <p style="margin:10px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:18px">
+      {(a.links ?? []).map((l: { text: string; link: string }) => <a href={url(l.link)}>{l.text}</a>)}
+    </p>
+  </div>
+</aside>
+<style>
+  .author { display: flex; flex-wrap: wrap; gap: 22px; padding: 28px; }
+  .author img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--line); flex: none; }
+  .author > div { flex: 1 1 380px; }
+</style>

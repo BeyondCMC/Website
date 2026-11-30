@@ -1,0 +1,28 @@
+---
+// Every other page (About, Services, the courses, Contact, Terms) comes from
+// src/content/pages/<page>.md: the address is the file name.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  // home, the post footer and the blog index have their own templates
+  const special = ['home', 'post-footer', 'blog'];
+  const pages = await getCollection('pages', (p) => !special.includes(p.id));
+  return pages.map((entry) => ({ params: { page: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data as any;
+const { Content } = await render(entry);
+const current = entry.id === 'about' ? 'about' : '';
+---
+<Base title={`${d.title} | Beyond CMC`} description={d.description ?? ''} current={current}>
+  <article class="page">
+    <h1 class="display" style="margin:0 0 28px;font-size:clamp(32px,5vw,48px)">{d.heading ?? d.title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 820px; margin: 0 auto; padding: 56px 24px 64px; }
+</style>

@@ -1,0 +1,150 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import SignupForm from '../components/SignupForm.astro';
+import PostCard from '../components/PostCard.astro';
+import { url, inline } from '../lib/site';
+
+const page = await getEntry('pages', 'home');
+const t = page!.data as any;
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Beyond CMC',
+    url: 'https://www.beyondcmc.com',
+    logo: 'https://www.beyondcmc.com/images/logo.png',
+    founder: { '@type': 'Person', name: 'Raz Eliav' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'CMC Essentials Training Course',
+    description: t.ladder?.steps?.at(-1)?.text,
+    provider: { '@type': 'Organization', name: 'Beyond CMC', url: 'https://www.beyondcmc.com' },
+  },
+];
+---
+<Base title={t.seo_title} description={t.seo_description} home schema={schema}>
+  <section id="start" class="wormhole" style="padding:0 32px 72px">
+    <div class="wormhole-bg" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+    <div class="wormhole-fade" aria-hidden="true"></div>
+    <Header home />
+    <div class="hero">
+      <img src={url('images/logo.png')} alt="Beyond CMC" width="560" height="102" class="hero-logo" />
+      <h1 class="display hero-title">{t.hero.headline}</h1>
+      <p class="hero-intro" set:html={inline(t.hero.intro)} />
+      <SignupForm label={t.hero.email_label} placeholder={t.hero.email_placeholder} button={t.hero.button} />
+      <p class="quiet" style="margin:0;font-size:13px">{t.hero.small_print}</p>
+    </div>
+    <div class="lessons">
+      <p class="display" style="margin:0;font-size:17px">{t.hero.lessons_title}</p>
+      <ol>
+        {t.hero.lessons.map((l: string, i: number) => (
+          <li><span>{String(i + 1).padStart(2, '0')}</span>{l}</li>
+        ))}
+      </ol>
+      <div class="teacher">
+        <img src={url('images/raz.jpg')} alt="Raz Eliav" width="40" height="40" />
+        <p set:html={inline(t.hero.teacher)} />
+      </div>
+    </div>
+  </section>
+
+  <section id="ladder" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">{t.ladder.eyebrow}</p>
+      <h2 class="display" style="margin:0;font-size:42px">{t.ladder.title}</h2>
+      <p style="margin:0;font-size:18px;color:#b9c6ca;max-width:620px">{t.ladder.intro}</p>
+    </div>
+    <div class="ladder">
+      <div class="ladder-line" aria-hidden="true"></div>
+      {t.ladder.steps.map((s: any, i: number) => (
+        <article class="step">
+          <div class:list={['step-num', { hot: s.highlight }]}>{i + 1}</div>
+          <div class:list={['step-card', s.highlight ? 'step-hot' : 'card']}>
+            <p class="eyebrow" style="font-size:13px;letter-spacing:1.5px">{s.label}</p>
+            <h3>{s.title}</h3>
+            <p class="quiet" style="margin:0;font-size:14px">{s.details}</p>
+            <p style="margin:0;color:var(--ink-soft)">{s.text}</p>
+            {s.highlight
+              ? <a class="btn" href={url(s.link)} style="margin-top:auto;align-self:flex-start">{s.button}</a>
+              : <a class="link-arrow" href={url(s.link)} style="margin-top:auto;padding-top:8px">{s.button} →</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section-tight">
+    <div class="grid3">
+      {t.testimonials.map((q: any) => (
+        <figure class="card quote">
+          <span aria-hidden="true">“</span>
+          <blockquote>{q.quote}</blockquote>
+          <figcaption class="quiet">{q.who}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="treeclub" class="wrap section-tight grid2">
+    {[t.leaflets, t.tree_club].map((c: any) => (
+      <div class="card" style="padding:34px;display:flex;flex-direction:column;gap:12px">
+        <h2 class="display" style="margin:0;font-size:28px">{c.title}</h2>
+        <p style="margin:0;color:var(--ink-soft)">{c.text}</p>
+        <a class="link-arrow" href={url(c.link)} style="margin-top:6px">{c.button} →</a>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap section-tight" style="padding-bottom:96px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+      <h2 class="display" style="margin:0;font-size:28px">{t.latest.title}</h2>
+      <a class="link-arrow" href={url('blog')}>{t.latest.all_link} →</a>
+    </div>
+    <div class="grid3">
+      {posts.map((p) => <PostCard post={p} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+  .hero-logo { width: min(560px, 86%); height: auto; margin: 36px 0 26px; }
+  .hero-title { margin: 0; font-size: clamp(36px, 6vw, 56px); max-width: 820px; }
+  .hero-intro { margin: 0; font-size: 20px; line-height: 1.6; color: #c2ced2; max-width: 660px; }
+  .hero-intro :global(strong) { color: #fff; font-weight: 600; }
+  .hero :global(.signup) { margin-top: 8px; }
+  .lessons { max-width: 1000px; margin: 56px auto 0; background: rgba(10, 20, 24, .72); border: 1px solid var(--line); border-radius: 18px; padding: 26px 30px; backdrop-filter: blur(6px); display: flex; flex-direction: column; gap: 18px; }
+  .lessons ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; font-size: 15px; line-height: 1.45; color: #dbe3e5; }
+  .lessons li { display: flex; gap: 12px; }
+  .lessons li span { font-family: var(--display); color: var(--teal-text); }
+  .teacher { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .teacher img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--line); }
+  .teacher p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-quiet); }
+  .teacher :global(strong) { color: var(--ink); font-weight: 600; }
+  .section { padding-top: 96px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 44px; }
+  .section-tight { padding-top: 48px; padding-bottom: 48px; }
+  .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .ladder { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .ladder-line { position: absolute; top: 21px; left: 16%; right: 16%; height: 1px; background: linear-gradient(90deg, var(--line), var(--teal)); }
+  .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .step-num { width: 42px; height: 42px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; font-family: var(--display); color: var(--teal-text); }
+  .step-num.hot { background: var(--teal); border-color: var(--teal); color: var(--on-teal); box-shadow: 0 0 22px rgba(58, 159, 179, .45); }
+  .step-card { align-self: stretch; flex: 1; padding: 30px; display: flex; flex-direction: column; gap: 12px; }
+  .step-hot { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1.5px solid var(--teal); border-radius: var(--radius); }
+  .step-card h3 { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.3; color: #fff; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+  .quote { margin: 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .quote span { font-family: var(--display); font-size: 44px; line-height: .6; color: var(--teal); }
+  .quote blockquote { margin: 0; font-size: 16px; line-height: 1.65; }
+  .quote figcaption { margin-top: auto; font-size: 14px; }
+  @media (max-width: 700px) { .ladder-line { display: none; } }
+</style>

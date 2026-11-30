@@ -1,0 +1,17 @@
+---
+import { getEntry } from 'astro:content';
+import { url } from '../lib/site';
+const home = await getEntry('pages', 'home');
+const footer = (home?.data as any)?.footer ?? { tagline: '', links: [] };
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <img src={url('images/logo.png')} alt="Beyond CMC" width="177" height="32" style="height:32px;width:auto;align-self:flex-start" />
+      <span>{footer.tagline}</span>
+    </div>
+    <nav aria-label="Footer">
+      {footer.links.map((l: { text: string; link: string }) => <a href={url(l.link)}>{l.text}</a>)}
+    </nav>
+  </div>
+</footer>

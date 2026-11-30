@@ -1,0 +1,19 @@
+---
+// A page that sends visitors from an old Wix address to its new home.
+import { url } from '../lib/site';
+interface Props { to: string }
+const target = url(Astro.props.to);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body style="background:#05090b;color:#e7ecee;font-family:sans-serif">
+    <p>This page moved: <a href={target} style="color:#6cc3d5">{target}</a></p>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+// The crash course signup. Posts straight to Kit once KIT_CRASH_COURSE_FORM_ID is set.
+import { KIT_CRASH_COURSE_FORM_ID } from '../lib/site';
+interface Props { label?: string; placeholder?: string; button?: string; maxWidth?: string }
+const { label = 'Your email', placeholder = 'you@company.com', button = 'Start the free course', maxWidth = '560px' } = Astro.props;
+const action = KIT_CRASH_COURSE_FORM_ID
+  ? `https://app.kit.com/forms/${KIT_CRASH_COURSE_FORM_ID}/subscriptions`
+  : undefined;
+---
+<form class="signup" method="post" action={action} style={`max-width:${maxWidth}`}>
+  <label>
+    {label}
+    <input type="email" name="email_address" required placeholder={placeholder} autocomplete="email" />
+  </label>
+  <button class="btn" type="submit" disabled={!action} title={action ? undefined : 'The Kit form is not connected yet'}>{button}</button>
+</form>

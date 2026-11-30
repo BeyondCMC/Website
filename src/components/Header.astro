@@ -1,0 +1,26 @@
+---
+import { url, STUDENT_PORTAL_URL } from '../lib/site';
+interface Props { home?: boolean; current?: string }
+const { home = false, current = '' } = Astro.props;
+const links = [
+  { text: 'Courses', href: home ? '#ladder' : '/#ladder', key: 'courses' },
+  { text: 'The [Daily] Leaflets', href: '/blog', key: 'blog' },
+  { text: 'Tree Club', href: home ? '#treeclub' : '/#treeclub', key: 'treeclub' },
+  { text: 'About', href: '/about', key: 'about' },
+];
+---
+<header class:list={['site-header', { home }]}>
+  <div class="wrap">
+    {!home && (
+      <a href={url('/')} style="line-height:0">
+        <img src={url('images/logo.png')} alt="Beyond CMC home" width="221" height="40" style="height:40px;width:auto" />
+      </a>
+    )}
+    <nav class="site-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.text}</a>
+      ))}
+      <a class="btn-ghost" href={STUDENT_PORTAL_URL}>Student Portal</a>
+    </nav>
+  </div>
+</header>

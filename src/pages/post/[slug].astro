@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import PostCard from '../../components/PostCard.astro';
+import { url, inline, formatDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const f = ((await getEntry('pages', 'post-footer'))?.data as any) ?? {};
+const cta = f.crash_course ?? {};
+const others = (await getCollection('posts', ({ data }) => !data.draft && data.slug !== d.slug))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  image: d.cover ? new URL(url(d.cover), Astro.site).href : undefined,
+  author: { '@type': 'Person', name: d.author, url: 'https://www.beyondcmc.com/about' },
+  publisher: { '@type': 'Organization', name: 'Beyond CMC', logo: { '@type': 'ImageObject', url: 'https://www.beyondcmc.com/images/logo.png' } },
+  mainEntityOfPage: `https://www.beyondcmc.com/post/${d.slug}`,
+  keywords: d.tags.join(', ') || undefined,
+}];
+---
+<Base title={`${d.title} | Beyond CMC`} description={d.description} image={d.cover} schema={schema} current="blog">
+  <article class="wrap-narrow">
+    <a href={url('blog')} class="link-arrow" style="font-size:14px">← The [Daily] Leaflets</a>
+    <h1 class="display" style="margin:22px 0 18px;font-size:clamp(32px,5vw,46px)">{d.title}</h1>
+    <div class="byline quiet">
+      <img src={url('images/raz.jpg')} alt="" width="36" height="36" />
+      <span><strong style="color:var(--ink);font-weight:600">{d.author}</strong> · {formatDate(d.date)}{d.read_time ? ` · ${d.read_time} read` : ''}</span>
+    </div>
+    <div class="prose" style="margin-top:28px">
+      {d.video && <video src={url(d.video)} controls preload="metadata"></video>}
+      <Content />
+    </div>
+  </article>
+
+  <section class="cta wormhole" aria-label={cta.eyebrow}>
+    <div class="wormhole-bg" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')});background-position:70% 50%`}></div>
+    <div class="wormhole-fade" aria-hidden="true" style="background:linear-gradient(90deg,var(--panel) 35%,rgba(11,20,23,.55))"></div>
+    <div style="padding:32px;display:flex;flex-direction:column;gap:14px">
+      <p class="eyebrow">{cta.eyebrow}</p>
+      <h2 class="display" style="margin:0;font-size:28px;max-width:460px">{cta.title}</h2>
+      <p style="margin:0;color:var(--ink-soft);max-width:460px" set:html={inline(cta.text)} />
+      <SignupForm button={cta.button} maxWidth="520px" />
+    </div>
+  </section>
+
+  <div class="wrap-narrow" style="padding-top:24px"><AuthorBox /></div>
+
+  <section class="wrap" style="max-width:1080px;padding-top:56px;padding-bottom:80px">
+    <h2 class="display" style="margin:0 0 22px;font-size:24px">{f.keep_reading ?? 'Keep reading'}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+      {others.map((p) => <PostCard post={p} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wrap-narrow { max-width: 720px; margin: 0 auto; padding: 56px 24px 24px; }
+  .byline { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .byline img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--line); }
+  .cta { max-width: 720px; margin: 24px auto 0; border: 1px solid var(--line-strong); border-radius: 18px; }
+  @media (max-width: 760px) { .cta { margin-left: 20px; margin-right: 20px; } }
+</style>

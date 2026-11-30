@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found | Beyond CMC" description="">
+  <section class="wrap" style="padding:96px 32px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+    <h1 class="display" style="margin:0;font-size:44px">Lost in the wormhole</h1>
+    <p style="margin:0;color:var(--ink-soft)">This page doesn't exist, or it moved.</p>
+    <p style="margin:0"><a class="btn" href={url('/')}>Back to the home page</a> &nbsp; <a class="link-arrow" href={url('blog')}>Read the Leaflets →</a></p>
+  </section>
+</Base>
