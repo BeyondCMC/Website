@@ -10,7 +10,7 @@ seo_description: "Speak the language of drug development and CMC. Start with the
 
 hero:
   headline: "Speak the language of drug development and CMC"
-  intro: "New to the industry, or curious how deep the Beyond CMC rabbit hole goes? Start with **The Journey of Drug Development**: one short lesson a day, from the bench to the patient. No prior knowledge needed."
+  intro: "Start with **The Journey of Drug Development**: one short lesson a day, from the bench to the patient. No prior knowledge needed. This is your entry point to the CMC Rabbit hole, presented by Beyond CMC"
   email_label: "Your email"
   email_placeholder: "you@company.com"
   button: "Start the free course"
@@ -21,7 +21,7 @@ hero:
     - "Drug manufacturing and CMC"
     - "The regulatory framework"
     - "Career paths in Pharma"
-  teacher: "Taught by **Raz Eliav**, CMC and Regulatory consultant to drug-development start-ups"
+  teacher: "Taught by **Raz Eliav**, CMC and Regulatory Affairs expert in Drug Development"
 
 ladder:
   eyebrow: "One course, three steps"
