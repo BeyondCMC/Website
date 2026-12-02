@@ -10,9 +10,7 @@ seo_description: "Speak the language of drug development and CMC. Start with the
 
 hero:
   headline: "Speak the language of drug development and CMC"
-  intro: "Start with **The Journey of Drug Development**: one short lesson a day, from the bench to the patient. No prior knowledge needed. 
-  
-  This is your entry point to the CMC Rabbit hole, presented by Beyond CMC"
+  intro: "Start with **The Journey of Drug Development**: from Bench to Bedside, and the CMC Rabbit hole. One short lesson a day. No prior knowledge assumed."
   email_label: "Your email"
   email_placeholder: "you@company.com"
   button: "Start the free course"
