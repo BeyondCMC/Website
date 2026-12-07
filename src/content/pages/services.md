@@ -10,7 +10,7 @@ description: "Hands-on Regulatory and CMC support, strategic consulting, team tr
 intro:
   heading: "Services"
   text: "Beyond CMC was established to help startups in Drug Development with their Regulatory Affairs and CMC Development- through courses, workshops, and hands-on services- all provided directly by me, Raz Eliav."
-  photo: "images/raz-portrait.jpg"
+  photo: "images/raz-portrait.webp"
   offers_title: "I offer:"
   offers:
     - "Hands-on Regulatory and CMC support to your project, as a flexible scope team member"

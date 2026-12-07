@@ -17,6 +17,9 @@ const schema = [{
 }];
 ---
 <Base title={`${s.title} | Beyond CMC`} description={s.description} schema={schema} current="services">
+  <div class="svc">
+  <div class="svc-bg" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+  <div class="svc-tint" aria-hidden="true"></div>
   <section class="wrap intro">
     <div class="intro-text">
       <h1 class="display" style="margin:0;font-size:clamp(36px,5vw,52px)">{s.intro.heading}</h1>
@@ -61,17 +64,17 @@ const schema = [{
 
   <section class="wrap block">
     <h2 class="display">{s.training.heading}</h2>
-    <p class="soft" set:html={inline(s.training.text)} />
-    <ul class="ticks two">
-      {s.training.tailored_to.map((t: string) => <li set:html={inline(t)} />)}
-    </ul>
-    <p class="label" style="margin-top:36px">{s.training.packages_title}</p>
     <div class="pair">
-      <div class="card box">
-        <p class="soft" style="margin:0" set:html={inline(s.training.small_teams)} />
+      <div class="card box highlight">
+        <p class="soft" set:html={inline(s.training.text)} />
+        <ul class="ticks" style="margin:0">
+          {s.training.tailored_to.map((t: string) => <li set:html={inline(t)} />)}
+        </ul>
       </div>
       <div class="card box highlight">
-        <h3>{s.training.big_teams_title}</h3>
+        <p class="label" style="margin:0">{s.training.packages_title}</p>
+        <p class="soft" set:html={inline(s.training.small_teams)} />
+        <h3 style="margin-top:6px">{s.training.big_teams_title}</h3>
         <p class="soft" set:html={inline(s.training.big_teams_text)} />
         <p class="label" style="margin:6px 0 0">{s.training.includes_title}</p>
         <ul>
@@ -94,12 +97,17 @@ const schema = [{
       </div>
     ))}
   </section>
+  </div>
 </Base>
 
 <style>
   .intro { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-top: 56px; padding-bottom: 40px; }
   .intro-text { flex: 1 1 520px; }
-  .portrait { flex: 0 1 360px; width: 360px; max-width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  .portrait { flex: 0 1 380px; width: 380px; max-width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .svc { position: relative; overflow: hidden; }
+  .svc > section { position: relative; }
+  .svc-bg { position: absolute; inset: 0 0 auto 0; height: 1400px; background-size: cover; background-position: 50% 35%; filter: hue-rotate(95deg) saturate(.5) brightness(.5); opacity: .3; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+  .svc-tint { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 40% at 75% 0%, rgba(58, 159, 179, .16), transparent 70%), linear-gradient(180deg, transparent 35%, rgba(15, 52, 58, .45) 100%); pointer-events: none; }
   .lead { font-size: 20px; line-height: 1.6; color: #d5dde0; margin: 20px 0 24px; }
   .soft { color: var(--ink-soft); line-height: 1.65; }
   .label { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-text); margin: 0 0 10px; }
@@ -109,7 +117,7 @@ const schema = [{
   .ticks.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 28px; }
   .ticks li { position: relative; padding-left: 26px; line-height: 1.55; color: var(--ink); }
   .ticks li::before { content: ''; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
-  .block { padding-top: 56px; padding-bottom: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+  .block { padding-top: 56px; padding-bottom: 24px; border-top: 1px solid rgba(29, 58, 65, .6); display: flex; flex-direction: column; }
   .block > .btn { align-self: flex-start; }
   .block h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 36px); }
   .free { margin: 0 0 20px; color: var(--ink-soft); }
