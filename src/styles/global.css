@@ -82,3 +82,6 @@ a:hover { color: var(--teal-hover); }
 
 /* Small icons inside page text (e.g. the LinkedIn icon on the Contact page) */
 .prose img[alt$='icon'] { display: inline-block; width: 40px; height: 40px; margin: .4em 0; border-radius: 6px; }
+
+.video-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.4em 0; border-radius: 12px; overflow: hidden; background: #000; }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

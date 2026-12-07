@@ -19,6 +19,9 @@ classification_status: draft
 ---
 From bench to bedside in less than five minutes....
 
+<div class="video-embed"><iframe src="https://player.vimeo.com/video/1158935478?dnt=1" title="The Journey of Drug Development" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+
+
 Join us in The **CMC Essentials Training Course**.
 
 Free Module 1 is available on-demand [here](https://www.beyondcmc.com/cmc-essentials-training-course)

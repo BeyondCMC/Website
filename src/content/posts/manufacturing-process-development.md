@@ -21,6 +21,9 @@ How do we make it from Zero process to a Commercial Manufacturing Process?
 
 Here is 10 years of efforts, in less than five minutes...
 
+<div class="video-embed"><iframe src="https://player.vimeo.com/video/1158072954?dnt=1" title="Manufacturing process development" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+
+
 Join us in The **CMC Essentials Training Course**.
 
 Free Module 1 is available on-demand [here](https://www.beyondcmc.com/cmc-essentials-training-course)

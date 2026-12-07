@@ -30,3 +30,6 @@ The CMC Team:
 In an ideal world (and mature companies)- there is a team of people in charge of CMC development and operations. But in some start-up companies, it could be as little as ONE person in charge of all the above- and that, ladies and gentlemen, is the CMC Superhero! Look around, she looks just like any one of us....
 
 In the CMC Essentials Training course we got to know the roles of the CMC Leadership in the company, and shared some tips for safe navigation for ultra-small and lean startup operations, relying heavily on a network of service providers...
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/Q2l4bz1FT8U" title="The CMC Superhero" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+

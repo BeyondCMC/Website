@@ -17,3 +17,6 @@ Hope you find this website useful and hope to see you in the corridors of the in
 [Download my CV](https://beyondcmc-my.sharepoint.com/:b:/p/raz/EQM1tkXbuVpBtWxh34gAH5UBofP1OliuS90zzykfLkWV2w?e=38WZdA)
 
 #### A few words of introduction, taken from the CMC Essentials Training Course:
+
+<div class="video-embed"><iframe src="https://player.vimeo.com/video/714388429?dnt=1" title="Introduction to the CMC Essentials Training Course" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+

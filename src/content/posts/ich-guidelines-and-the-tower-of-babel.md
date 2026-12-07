@@ -45,4 +45,7 @@ I actually got into this while recording the session on the ICH Guideline M4Q, w
 
 Here are the first two minutes:
 
+<div class="video-embed"><iframe src="https://player.vimeo.com/video/848112013?dnt=1" title="The tower of Babel" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+
+
 For more, check out my free crash course on Drug Development and CMC: [Crashcourse.BeyondCMC.com](http://Crashcourse.beyondcmc.com/)
