@@ -1,0 +1,42 @@
+---
+// Old Wix addresses (from the Wix sitemap, Dec 2026) and where they now lead.
+// Keeps links and search rankings working. Add a line here to redirect another old address.
+import Redirect from '../components/Redirect.astro';
+
+export function getStaticPaths() {
+  const course = '/cmc-essentials-training-course';
+  const map: Record<string, string> = {
+    'subscribe': '/#start',
+    'notifyme': '/#start',
+    'members': '/',
+    'copy-of-home-1': '/',
+    'copy-of-home-2': '/',
+    'blank': '/',
+    'irl': '/',
+    'challenges': '/',
+    'challenge-page/f00bf13e-6a11-40c3-aaf1-5d26c3e5748a': '/',
+    'challenge-page/64798893-d227-4d8d-9025-53f39d39dfdd': '/',
+    'copy-of-cmc-essentials-training-course': course,
+    'copy-of-cmc-essentials-training-course-1': course,
+    'cetcm1': course,
+    'cetcm1m2': course,
+    'pricing-plans/plans-pricing': course,
+    'copy-of-mini-course-module-3-the-st': '/mini-course',
+    'copy-of-intro-to-drug-development-and': '/#start',
+    'courses/introduction-to-drug-development-and-cmc': '/#start',
+    'courses': '/#ladder',
+    'dedicated-training': '/services#training',
+    'm3-workshop': '/services#workshop',
+    'accesibility-statement-הצהרת-נגישות': '/terms-and-conditions',
+    'webinar-registration': '/#treeclub',
+    'tree-of-knowledge': '/#treeclub',
+    'podcast': '/blog',
+    'blog/categories/daily-leaflets': '/blog',
+    'blog/categories/treeclub-webinars': '/blog',
+  };
+  return Object.entries(map).map(([old, to]) => ({ params: { old }, props: { to } }));
+}
+
+const { to } = Astro.props;
+---
+<Redirect to={to} />

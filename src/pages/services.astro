@@ -37,7 +37,7 @@ const schema = [{
     <img class="portrait" src={url(s.intro.photo)} alt="Raz Eliav" width="360" height="450" />
   </section>
 
-  <section class="wrap block">
+  <section id="support" class="wrap block">
     <h2 class="display">{s.support.heading}</h2>
     <p class="sub">{s.support.subheading}</p>
     <p class="soft" set:html={inline(s.support.text)} />
@@ -62,7 +62,7 @@ const schema = [{
     <a class="btn" href={url(s.support.link)} style="margin-top:28px">{s.support.button}</a>
   </section>
 
-  <section class="wrap block">
+  <section id="training" class="wrap block">
     <h2 class="display">{s.training.heading}</h2>
     <div class="pair">
       <div class="card box highlight">
@@ -88,8 +88,8 @@ const schema = [{
   </section>
 
   <section class="wrap block pair" style="padding-bottom:96px">
-    {[s.knowledge, s.workshop].map((b: any) => (
-      <div class="card box">
+    {[['knowledge', s.knowledge], ['workshop', s.workshop]].map(([id, b]: any) => (
+      <div id={id} class="card box">
         <h2 class="display" style="font-size:28px">{b.heading}</h2>
         {[b.text, b.text2, b.text3].filter(Boolean).map((t: string) => <p class="soft" set:html={inline(t)} />)}
         {b.benefits && <ul>{b.benefits.map((x: string) => <li set:html={inline(x)} />)}</ul>}
