@@ -7,7 +7,7 @@ export const SITE_NAME = 'Beyond CMC';
 export const KIT_CRASH_COURSE_FORM_ID = '';
 
 // The Moodle student portal (replaces Teachable). Paste the address between the quotes.
-export const STUDENT_PORTAL_URL = '#';
+export const STUDENT_PORTAL_URL = 'https://beyondcmc.moodlecloud.com/';
 
 // Prefix a site path with the base path (needed while the preview lives at /Website).
 export function url(path = '/'): string {

@@ -5,7 +5,7 @@ const { home = false, current = '' } = Astro.props;
 const links = [
   { text: 'Courses', href: home ? '#ladder' : '/#ladder', key: 'courses' },
   { text: 'The [Daily] Leaflets', href: '/blog', key: 'blog' },
-  { text: 'Tree Club', href: home ? '#treeclub' : '/#treeclub', key: 'treeclub' },
+  { text: 'Services', href: '/services', key: 'services' },
   { text: 'About', href: '/about', key: 'about' },
 ];
 ---
@@ -20,7 +20,7 @@ const links = [
       {links.map((l) => (
         <a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.text}</a>
       ))}
-      <a class="btn-ghost" href={STUDENT_PORTAL_URL}>Student Portal</a>
+      <a class="btn-ghost" href={STUDENT_PORTAL_URL} target="_blank" rel="noopener">Student Portal</a>
     </nav>
   </div>
 </header>
