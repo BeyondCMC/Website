@@ -79,3 +79,6 @@ a:hover { color: var(--teal-hover); }
   .site-nav { gap: 16px; font-size: 14px; }
   .prose { font-size: 17px; }
 }
+
+/* Small icons inside page text (e.g. the LinkedIn icon on the Contact page) */
+.prose img[alt$='icon'] { display: inline-block; width: 40px; height: 40px; margin: .4em 0; border-radius: 6px; }

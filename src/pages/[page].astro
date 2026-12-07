@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 
 export async function getStaticPaths() {
   // home, the post footer and the blog index have their own templates
-  const special = ['home', 'post-footer', 'blog'];
+  const special = ['home', 'post-footer', 'blog', 'services'];
   const pages = await getCollection('pages', (p) => !special.includes(p.id));
   return pages.map((entry) => ({ params: { page: entry.id }, props: { entry } }));
 }

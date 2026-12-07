@@ -1,0 +1,131 @@
+---
+// The Services page. All words come from src/content/pages/services.md.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url, inline } from '../lib/site';
+
+const s = (await getEntry('pages', 'services'))!.data as any;
+const open = (p: any) => !/unavailable/i.test(p.status ?? '');
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Beyond CMC',
+  url: 'https://www.beyondcmc.com/services',
+  description: s.description,
+  founder: { '@type': 'Person', name: 'Raz Eliav' },
+}];
+---
+<Base title={`${s.title} | Beyond CMC`} description={s.description} schema={schema} current="services">
+  <section class="wrap intro">
+    <div class="intro-text">
+      <h1 class="display" style="margin:0;font-size:clamp(36px,5vw,52px)">{s.intro.heading}</h1>
+      <p class="lead" set:html={inline(s.intro.text)} />
+      <p class="label">{s.intro.offers_title}</p>
+      <ul class="ticks">
+        {s.intro.offers.map((o: string) => <li set:html={inline(o)} />)}
+      </ul>
+      <p class="soft" set:html={inline(s.intro.modalities)} />
+      <p class="soft" set:html={inline(s.intro.closing)} />
+      <p class="links">
+        {s.intro.links.map((l: any) => <a class="link-arrow" href={url(l.link)}>{l.text} →</a>)}
+      </p>
+    </div>
+    <img class="portrait" src={url(s.intro.photo)} alt="Raz Eliav" width="360" height="450" />
+  </section>
+
+  <section class="wrap block">
+    <h2 class="display">{s.support.heading}</h2>
+    <p class="sub">{s.support.subheading}</p>
+    <p class="soft" set:html={inline(s.support.text)} />
+    <ul class="ticks two">
+      {s.support.examples.map((e: string) => <li set:html={inline(e)} />)}
+    </ul>
+    <p class="label" style="margin-top:36px">{s.support.packages_title}</p>
+    <p class="free" set:html={inline(s.support.free_note)} />
+    <div class="packages">
+      {s.support.packages.map((p: any) => (
+        <article class:list={['card', 'package', { off: !open(p) }]}>
+          <span class:list={['status', { on: open(p) }]}>{p.status}</span>
+          <h3>{p.name}</h3>
+          <p class="soft" style="margin:0" set:html={inline(p.summary)} />
+          <p class="price">{p.price}</p>
+          <ul>
+            {(p.details ?? []).map((d: string) => <li set:html={inline(d)} />)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <a class="btn" href={url(s.support.link)} style="margin-top:28px">{s.support.button}</a>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="display">{s.training.heading}</h2>
+    <p class="soft" set:html={inline(s.training.text)} />
+    <ul class="ticks two">
+      {s.training.tailored_to.map((t: string) => <li set:html={inline(t)} />)}
+    </ul>
+    <p class="label" style="margin-top:36px">{s.training.packages_title}</p>
+    <div class="pair">
+      <div class="card box">
+        <p class="soft" style="margin:0" set:html={inline(s.training.small_teams)} />
+      </div>
+      <div class="card box highlight">
+        <h3>{s.training.big_teams_title}</h3>
+        <p class="soft" set:html={inline(s.training.big_teams_text)} />
+        <p class="label" style="margin:6px 0 0">{s.training.includes_title}</p>
+        <ul>
+          {s.training.includes.map((i: string) => <li set:html={inline(i)} />)}
+        </ul>
+        <p class="price">{s.training.price}</p>
+        <p class="note" set:html={inline(s.training.footnote)} />
+      </div>
+    </div>
+    <a class="btn" href={url(s.training.link)} style="margin-top:28px">{s.training.button}</a>
+  </section>
+
+  <section class="wrap block pair" style="padding-bottom:96px">
+    {[s.knowledge, s.workshop].map((b: any) => (
+      <div class="card box">
+        <h2 class="display" style="font-size:28px">{b.heading}</h2>
+        {[b.text, b.text2, b.text3].filter(Boolean).map((t: string) => <p class="soft" set:html={inline(t)} />)}
+        {b.benefits && <ul>{b.benefits.map((x: string) => <li set:html={inline(x)} />)}</ul>}
+        <a class="btn-ghost" href={url(b.link)} style="margin-top:auto;align-self:flex-start">{b.button}</a>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .intro { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-top: 56px; padding-bottom: 40px; }
+  .intro-text { flex: 1 1 520px; }
+  .portrait { flex: 0 1 360px; width: 360px; max-width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  .lead { font-size: 20px; line-height: 1.6; color: #d5dde0; margin: 20px 0 24px; }
+  .soft { color: var(--ink-soft); line-height: 1.65; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-text); margin: 0 0 10px; }
+  .sub { margin: -6px 0 14px; font-size: 18px; font-weight: 600; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; }
+  .ticks { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .ticks.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 28px; }
+  .ticks li { position: relative; padding-left: 26px; line-height: 1.55; color: var(--ink); }
+  .ticks li::before { content: ''; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .block { padding-top: 56px; padding-bottom: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+  .block > .btn { align-self: flex-start; }
+  .block h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 36px); }
+  .free { margin: 0 0 20px; color: var(--ink-soft); }
+  .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .package { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .package h3, .box h3 { margin: 0; font-size: 22px; font-weight: 600; color: #fff; }
+  .package.off { opacity: .62; }
+  .package.off:hover { opacity: .85; }
+  .status { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-quiet); }
+  .status.on { border-color: var(--teal); color: var(--teal-text); background: rgba(58, 159, 179, .1); }
+  .price { margin: 6px 0 4px; font-family: var(--display); font-size: 20px; color: var(--ink-strong); }
+  .package ul, .box ul { margin: 0; padding-left: 18px; color: var(--ink-soft); line-height: 1.55; display: grid; gap: 6px; font-size: 15px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .box { padding: 30px; display: flex; flex-direction: column; gap: 12px; }
+  .box p { margin: 0; }
+  .highlight { border-color: var(--line-strong); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+  .note { font-size: 13px; color: var(--ink-quiet); line-height: 1.5; }
+  section.pair.block { flex-direction: unset; }
+</style>
