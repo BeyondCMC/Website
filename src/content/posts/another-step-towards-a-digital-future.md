@@ -29,4 +29,4 @@ As we can all see- the future is coming faster than anticipated, and the sight o
 
 Let’s take on their lead and start feeding our data into a structured system. Because one day, not far from now, this will be the regulatory standard.
 
-If you need my help-[book a chat with me](https://calendly.com/beyondcmc/1on1)
+If you need my help-[book a chat with me](mailto:Office@BeyondCMC.com?subject=I%27d%20like%20to%20meet%20you%20for%20a%20virtual%20coffee)

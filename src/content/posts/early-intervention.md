@@ -39,6 +39,6 @@ Sometimes we never know, but sometimes we can avoid trouble by looking far enoug
 
 I urge startups at early R&D to use all the opportunities they get to validate the project’s direction with domain experts- they can be in the advisory board, the incubator's network, and even in other companies.
 
-I offer myself as your guide for all Manufacturing-CMC and Regulatory Affairs related (As a reminder- you can meet me free of charge for occasional brainstorming- [schedule here](https://click.convertkit-mail2.com/r8u7q6lxrvhoh20gwpnf2/z2hghnh3ko5wkzap/aHR0cHM6Ly9jYWxlbmRseS5jb20vYmV5b25kY21jLzFvbjE=))
+I offer myself as your guide for all Manufacturing-CMC and Regulatory Affairs related (As a reminder- you can meet me free of charge for occasional brainstorming- [schedule here](mailto:Office@BeyondCMC.com?subject=I%27d%20like%20to%20meet%20you%20for%20a%20virtual%20coffee))
 
 Either way- if you are the captain of this boat- do your best to look as farthest ahead as possible. It might not cost you anything at the early stages to steer your boat away from troubles, at least from the foreseen ones...

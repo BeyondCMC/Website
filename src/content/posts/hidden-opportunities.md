@@ -66,4 +66,4 @@ Right after the holidays, we will start another cohort of the “CTD Module 3 Wo
 
 Very limited spots are available, as the workshop combines private sessions with me, as well as weekly group meetings.
 
-More details and registration here: [https://form.jotform.com/233451883967470](https://form.jotform.com/233451883967470)
+More details and registration here: [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com?subject=Module%203%20Workshop)
