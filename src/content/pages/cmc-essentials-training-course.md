@@ -137,7 +137,7 @@ curriculum:
     - number: "+"
       name: "Live hands-on bonus: Digital transformation and smart use of AI"
       bonus: true
-      text: "A live, practical session on Zoom, laptops open. Build your own CMC second brain, so knowledge from projects, guidelines and CDMO reports stays findable and connected. Then put AI to work on everyday CMC tasks, like summarizing a guideline, drafting a section of Module 3 or comparing batch data, while keeping your data safe and the regulators satisfied."
+      text: "A live, practical session on Zoom, laptops open. Together we build a working workflow to capture your project knowledge, using ICH M4Q(R1) and [M4Q(R2)](https://ich.org/guidelines-under-development/m4q-r2/) as the framework, into a FAIR-compliant CMC second brain. Then we put AI to smart use on that knowledge, for everyday CMC tasks like drafting a section of Module 3 or comparing batch data."
 
 instructor:
   eyebrow: "Meet the instructor"
