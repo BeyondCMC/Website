@@ -16,7 +16,7 @@ hero:
   headline: "The Full Story of CMC"
   subline: "a.k.a. CTD Module 3"
   text: "Get a high-level orientation to CMC. In this mini course, we map out the full picture: the rules, the product, how it is made and how its quality is assured. In about two hours."
-  button: "Buy · €150"
+  button: "Buy · $150"
   button_free: "Start with the free crash course"
   small_print: "On-demand, start any day · no prior knowledge needed"
   inside_title: "Inside the mini course"
@@ -32,7 +32,7 @@ hero:
       small: "Tree Club: live Q&A"
     - big: "No prior"
       small: "knowledge needed"
-    - big: "€150"
+    - big: "$150"
       small: "One-time payment"
 
 discuss:
@@ -115,8 +115,8 @@ instructor:
 pricing:
   heading: "One price, everything included"
   label: "Self-paced · on-demand"
-  price: "€150"
-  currency: "EUR"
+  price: "$150"
+  currency: "USD"
   includes:
     - "~2 hours of video lessons, available on-demand"
     - "1-month access to the Tree Club: our live Q&A sessions on Zoom"

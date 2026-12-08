@@ -15,7 +15,7 @@ hero:
   eyebrow: "CMC Essentials · by Beyond CMC"
   headline: "Master the fundamentals of CMC development"
   text: "The whole field on one map: what people in CMC actually do, why the regulators ask for it, and how it all ends up in Module 3 of the CTD. So you can speak the same language as your experts, your CDMOs and the authorities."
-  button: "Enroll · €1,499"
+  button: "Enroll · $1,499"
   button_free: "Try Module 1 free"
   small_print: "On-demand, start any day · or live online with Educo Life Sciences"
   video: "https://player.vimeo.com/video/822913408"
@@ -171,8 +171,8 @@ pricing:
   heading: "Two ways to take the course"
   on_demand:
     label: "On-demand · start any day"
-    price: "€1,499"
-    currency: "EUR"
+    price: "$1,499"
+    currency: "USD"
     includes:
       - "All 10 modules + the bonus module (~15 hours)"
       - "Live hands-on bonus session: digital transformation and smart use of AI"

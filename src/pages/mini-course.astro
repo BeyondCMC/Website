@@ -18,7 +18,7 @@ const schema = [
     provider: { '@type': 'Organization', name: 'Beyond CMC', url: 'https://www.beyondcmc.com' },
     instructor: { '@type': 'Person', name: 'Raz Eliav' },
     syllabusSections: c.curriculum.modules.map((m: any) => ({ '@type': 'Syllabus', name: m.name, description: m.topics.join('; ') })),
-    offers: { '@type': 'Offer', category: 'Paid', price: '150', priceCurrency: 'EUR', url: c.buy_link },
+    offers: { '@type': 'Offer', category: 'Paid', price: '150', priceCurrency: 'USD', url: c.buy_link },
     hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT2H' }],
   },
   {

@@ -43,7 +43,7 @@ Access to an on-demand online course, as described on its course page: [CMC Esse
 
 ### 3. Price and payment
 
-Prices are in euros and shown on the course page and at checkout, which also shows any VAT. Payment is by credit card or PayPal, through Kit, Stripe and PayPal. Companies can pay by invoice and bank transfer: [ask me](mailto:Office@BeyondCMC.com?subject=Invoice%20for%20a%20course).
+Prices are in US dollars and shown on the course page and at checkout, which also shows any VAT. Payment is by credit card or PayPal, through Kit, Stripe and PayPal. Companies can pay by invoice and bank transfer: [ask me](mailto:Office@BeyondCMC.com?subject=Invoice%20for%20a%20course).
 
 ### 4. Access
 
