@@ -4,7 +4,7 @@ export const SITE_NAME = 'Beyond CMC';
 
 // Kit (ConvertKit) form that delivers the free crash course.
 // Fill in the numeric form id from Kit (Forms → the crash course form → the number in its address).
-export const KIT_CRASH_COURSE_FORM_ID = '';
+export const KIT_CRASH_COURSE_FORM_ID = '5214924';
 
 // The Moodle student portal (replaces Teachable). Paste the address between the quotes.
 export const STUDENT_PORTAL_URL = 'https://beyondcmc.moodlecloud.com/';

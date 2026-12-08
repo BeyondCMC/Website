@@ -12,5 +12,6 @@ const action = KIT_CRASH_COURSE_FORM_ID
     {label}
     <input type="email" name="email_address" required placeholder={placeholder} autocomplete="email" />
   </label>
+  <input type="hidden" name="fields[reg_source]" value="website" />
   <button class="btn" type="submit" disabled={!action} title={action ? undefined : 'The Kit form is not connected yet'}>{button}</button>
 </form>
