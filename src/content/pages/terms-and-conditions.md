@@ -2,29 +2,32 @@
 title: "Privacy, Accessibility and T&C"
 description: "Terms & Conditions"
 ---
-#### Accessibility Statement
+## Accessibility statement
 
-## This is an accessibility statement from Beyond CMC.
+Updated: 8 December 2026, for the new beyondcmc.com.
+
+I want everyone to be able to read the Leaflets and learn from the courses, whatever device or assistive technology they use.
+
+### What I have done
+
+- The site is built with plain, structured HTML: real headings, lists, buttons and form labels, so screen readers and keyboards can find their way.
+- Text and background colours are chosen for readable contrast, and text can be zoomed to 200% without breaking the page.
+- Everything works without a mouse: links, buttons, forms and the opening and closing parts of the course pages.
+- Pages adapt to phones and tablets.
 
 ### Conformance status
 
-The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/) defines requirements for designers and developers to improve accessibility for people with disabilities. It defines three levels of conformance: Level A, Level AA, and Level AAA. Beyond CMC is partially conformant with WCAG 2.1 level AA. Partially conformant means that some parts of the content do not fully conform to the accessibility standard.
+The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/) are the international standard for accessible websites. Beyond CMC aims for WCAG 2.2 level AA and is **partially conformant**: most of the site meets it, but some parts do not yet.
 
-###
+### Known limits
+
+- Some older Leaflets have images without a written description.
+- Some videos have no captions or transcript yet.
+- Signup, checkout and Tree Club pages on subscribe.beyondcmc.com and crashcourse.beyondcmc.com are run by Kit, and the training portal by MoodleCloud; their accessibility is in those services' hands.
 
 ### Feedback
 
-We welcome your feedback on the accessibility of Beyond CMC. Please let us know if you encounter accessibility barriers on Beyond CMC:
-
-E-mail: [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com)
-
-We try to respond to feedback within 5 business days.
-
-###
-
-### Date
-
-This statement was created on 18 April 2023
+If something on the site is hard to use, please tell me at [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com), and I will send you the content in another form and fix it where I can. I try to answer within 5 business days.
 
 ## Privacy notice
 
