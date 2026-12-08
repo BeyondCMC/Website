@@ -43,7 +43,7 @@ const schema = [
       <p class="quiet" style="margin:0;font-size:13px">{t.hero.small_print}</p>
     </div>
     <div class="lessons">
-      {t.hero.video && <div class="video-embed" style="margin:0 0 6px"><iframe src={t.hero.video} title={t.hero.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
+      {t.hero.video && <div class="video-embed" style="margin:0 auto 6px;width:100%;max-width:640px"><iframe src={t.hero.video} title={t.hero.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
       <p class="display" style="margin:0;font-size:17px">{t.hero.lessons_title}</p>
       <ol>
         {t.hero.lessons.map((l: string, i: number) => (
