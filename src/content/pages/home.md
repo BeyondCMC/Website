@@ -15,6 +15,9 @@ hero:
   email_placeholder: "you@company.com"
   button: "Start the free course"
   small_print: "Module 1 of CMC Essentials · free · unsubscribe anytime"
+  # Welcome video from the crash course (Vimeo). Delete the line to hide it.
+  video: "https://player.vimeo.com/video/837015843?h=5a98336a2d&dnt=1"
+  video_title: "Welcome to the crash course"
   lessons_title: "4 days, 4 lessons"
   lessons:
     - "The clinical phases"

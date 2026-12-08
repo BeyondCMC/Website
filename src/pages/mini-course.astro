@@ -107,6 +107,7 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
               <span class="name">{m.name}{m.free && <a class="free-tag" href={url(c.free_link)}>Free</a>}</span>
             </div>
             {m.text && <p class="module-text" set:html={inline(m.text)} />}
+            {m.video && <div class="video-embed module-video"><iframe src={m.video} title={m.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
             <ul class="topics">{m.topics.map((t: string) => <li set:html={inline(t)} />)}</ul>
           </div>
         ))}
@@ -286,6 +287,8 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
   .topics { margin: 8px 0 0; padding: 0 22px 0 90px; display: grid; gap: 6px; font-size: 15px; line-height: 1.55; color: #c2ced2; }
   a.free-tag { text-decoration: none; }
   .more { margin: 14px 0 0; }
+  .module-video { margin: 12px 22px 4px 72px; }
+  @media (max-width: 640px) { .module-video { margin: 12px 16px 4px; } .topics { padding-left: 40px; } .module-text { padding-left: 22px !important; } }
   .plan.single { max-width: 560px; margin: 10px auto 0; width: 100%; box-sizing: border-box; }
   .band .faq { margin-top: 14px; }
 </style>

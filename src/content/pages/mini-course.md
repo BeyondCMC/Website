@@ -88,6 +88,8 @@ curriculum:
       name: "The Journey of Drug Development"
       free: true
       text: "Also available for free, as the crash course."
+      video: "https://player.vimeo.com/video/837015843?h=5a98336a2d&dnt=1"
+      video_title: "Welcome to the crash course"
       topics:
         - "The Clinical Phases"
         - "Drug manufacturing and CMC"
