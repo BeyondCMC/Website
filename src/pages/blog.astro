@@ -13,7 +13,12 @@ const page = (await getEntry('pages', 'blog'))?.data as any ?? {};
   <section class="wrap" style="padding-top:56px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px;max-width:880px;margin-left:auto;margin-right:auto;align-items:center;text-align:center">
     <h1 class="display" style="margin:0;font-size:clamp(34px,5vw,48px)">{page.heading ?? 'The [Daily] Leaflets'}</h1>
     {page.intro && <p style="margin:0;font-size:19px;color:var(--ink-soft)" set:html={inline(page.intro)} />}
-    {page.signup_button && <SignupForm button={page.signup_button} maxWidth="520px" />}
+    {page.daily && (
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;margin-top:6px">
+        <p class="quiet" style="margin:0;font-size:15px" set:html={inline(page.daily.text)} />
+        <SignupForm button={page.daily.button} maxWidth="520px" formId="4871213" tags={['3546294']} source="website-daily" />
+      </div>
+    )}
   </section>
   <section class="wrap" style="padding-bottom:80px">
     <p class="quiet" style="font-size:14px">{posts.length} Leaflets, newest first</p>
