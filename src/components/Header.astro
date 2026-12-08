@@ -16,11 +16,23 @@ const links = [
         <img src={url('images/logo.png')} alt="Beyond CMC home" width="221" height="40" style="height:40px;width:auto" />
       </a>
     )}
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav desktop-nav" aria-label="Main">
       {links.map((l) => (
         <a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.text}</a>
       ))}
       <a class="btn-ghost" href={STUDENT_PORTAL_URL} target="_blank" rel="noopener">Student Portal</a>
     </nav>
+    <details class="mobile-nav">
+      <summary aria-label="Menu">
+        <span>Menu</span>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </summary>
+      <nav aria-label="Main (mobile)">
+        {links.map((l) => (
+          <a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.text}</a>
+        ))}
+        <a class="btn-ghost" href={STUDENT_PORTAL_URL} target="_blank" rel="noopener">Student Portal</a>
+      </nav>
+    </details>
   </div>
 </header>
