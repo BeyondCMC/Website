@@ -42,7 +42,7 @@ ladder:
       link: "/mini-course"
     - label: "Step 3 · The full course"
       title: "CMC Essentials"
-      details: "~15 hours · $1,499 on-demand, or live with Educo"
+      details: "~15 hours · €1,499 on-demand, or live with Educo"
       text: "Work confidently in CMC: Module 3 of the CTD, Quality by Design, phase-appropriate GMP and CDMO selection."
       button: "See CMC Essentials"
       link: "/cmc-essentials-training-course"

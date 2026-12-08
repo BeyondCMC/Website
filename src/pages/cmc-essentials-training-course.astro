@@ -1,0 +1,315 @@
+---
+// The CMC Essentials sales page. All words come from src/content/pages/cmc-essentials-training-course.md.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url, inline } from '../lib/site';
+
+const c = (await getEntry('pages', 'cmc-essentials-training-course'))!.data as any;
+const strip = (t = '') => t.replace(/\[(.+?)\]\((.+?)\)/g, '$1').replace(/\*\*?/g, '');
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'CMC Essentials Training Course',
+    description: c.description,
+    url: 'https://www.beyondcmc.com/cmc-essentials-training-course',
+    provider: { '@type': 'Organization', name: 'Beyond CMC', url: 'https://www.beyondcmc.com' },
+    instructor: { '@type': 'Person', name: 'Raz Eliav' },
+    syllabusSections: c.curriculum.modules.map((m: any) => ({ '@type': 'Syllabus', name: m.name, description: strip(m.text) })),
+    offers: { '@type': 'Offer', category: 'Paid', price: '1499', priceCurrency: 'EUR', url: c.buy_link },
+    hasCourseInstance: [
+      { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT15H' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.items.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  },
+];
+
+const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11l5 5 9-10" fill="none" stroke="#3a9fb3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const chev = `<svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" fill="none" stroke="#93a4a9" stroke-width="2"/></svg>`;
+---
+<Base title={`${c.title} | Beyond CMC`} description={c.description} schema={schema} current="courses">
+  <div class="cetc">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">{c.hero.eyebrow}</p>
+          <h1 class="display">{c.hero.headline}</h1>
+          <p class="lead" set:html={inline(c.hero.text)} />
+          <div class="buttons">
+            <a class="btn glow" href="#pricing">{c.hero.button}</a>
+            <a class="btn-line" href={url(c.free_link)}>{c.hero.button_free}</a>
+          </div>
+          <p class="quiet small">{c.hero.small_print}</p>
+        </div>
+        <figure class="video-col">
+          <div class="video-embed"><iframe src={`${c.hero.video}?dnt=1`} title={c.hero.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          <figcaption class="quiet small">{c.hero.video_caption}</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <ul class="facts">
+          {c.hero.facts.map((f: any) => <li><span class="big">{f.big}</span><span class="quiet small">{f.small}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap first-quote">
+      <blockquote>“{c.first_quote.text}”</blockquote>
+      <p class="who">{c.first_quote.who}</p>
+    </section>
+
+    <section class="band">
+      <div class="wrap two-col">
+        <div class="stack">
+          <h2 class="display">{c.why.heading}</h2>
+          {c.why.paragraphs.map((p: string) => <p class="soft big-text" set:html={inline(p)} />)}
+        </div>
+        <div class="stack tight">
+          <p class="eyebrow">{c.why.language_title}</p>
+          {c.why.language.map((l: any) => (
+            <div class="card lang"><strong>{l.title}</strong><span class="quiet" set:html={inline(l.text)} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2 class="display">{c.outcomes.heading}</h2>
+      <div class="pillars">
+        {c.outcomes.pillars.map((p: any) => (
+          <div class="card pillar">
+            <p class="pillar-title">{p.title}</p>
+            <ul>{p.points.map((x: string) => <li set:html={inline(x)} />)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap two-col">
+        <div class="stack">
+          <h2 class="display">{c.audience.heading}</h2>
+          <p class="soft big-text" set:html={inline(c.audience.text)} />
+          <ul class="chips">{c.audience.roles.map((r: string) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="stack tight">
+          <p class="eyebrow muted">{c.audience.ladder_title}</p>
+          {c.audience.ladder.map((s: any) => s.here ? (
+            <div class="card rung here"><span class="step">{s.step}</span><strong>{s.name}</strong><span class="soft small">{s.text}</span></div>
+          ) : (
+            <a class="card rung" href={url(s.link)}><span class="step">{s.step}</span><strong>{s.name}</strong><span class="quiet small">{s.text}</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="wrap narrow block">
+      <p class="eyebrow">{c.curriculum.eyebrow}</p>
+      <h2 class="display">{c.curriculum.heading}</h2>
+      <p class="quiet intro">{c.curriculum.intro}</p>
+      <div class="modules">
+        {c.curriculum.modules.map((m: any, i: number) => (
+          <details class:list={['module', { bonus: m.bonus }]} open={i === 0}>
+            <summary>
+              <span class="num">{m.number}</span>
+              <span class="name">{m.name}{m.free && <span class="free-tag">Free</span>}</span>
+              <Fragment set:html={chev} />
+            </summary>
+            <p set:html={inline(m.text)} />
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap instructor">
+        <img class="portrait" src={url(c.instructor.photo)} alt="Raz Eliav" width="340" height="425" loading="lazy" />
+        <div class="stack">
+          <p class="eyebrow">{c.instructor.eyebrow}</p>
+          <h2 class="display">{c.instructor.name}</h2>
+          <p class="soft big-text" set:html={inline(c.instructor.text)} />
+          <ul class="chips small-chips">{c.instructor.tags.map((t: string) => <li>{t}</li>)}</ul>
+          <a class="link-arrow" href={url(c.instructor.link)}>{c.instructor.link_text} →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2 class="display">{c.testimonials.heading}</h2>
+      <div class="quotes">
+        <figure class="card quote featured">
+          <blockquote>“{c.testimonials.featured.text}”</blockquote>
+          <figcaption>{c.testimonials.featured.who}</figcaption>
+        </figure>
+        {c.testimonials.others.map((q: any) => (
+          <figure class="card quote"><blockquote>“{q.text}”</blockquote><figcaption>{q.who}</figcaption></figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="pricing" class="band">
+      <span id="enrollnow" aria-hidden="true"></span>
+      <div class="wrap pricing">
+        <h2 class="display center">{c.pricing.heading}</h2>
+        <div class="plans">
+          <div class="card plan main">
+            <p class="eyebrow">{c.pricing.on_demand.label}</p>
+            <p class="price">{c.pricing.on_demand.price} <span>{c.pricing.on_demand.currency}</span></p>
+            <ul class="tick-list">
+              {c.pricing.on_demand.includes.map((x: string) => <li><Fragment set:html={tick} /><span set:html={inline(x)} /></li>)}
+            </ul>
+            <a class="btn center-btn" href={c.buy_link}>{c.pricing.on_demand.button}</a>
+            <p class="quiet small center">{c.pricing.on_demand.small_print}</p>
+          </div>
+          <div class="card plan">
+            <p class="eyebrow">{c.pricing.live.label}</p>
+            <p class="plan-name">{c.pricing.live.name}</p>
+            <p class="soft" set:html={inline(c.pricing.live.text)} />
+            <a class="btn-line center-btn" href={c.educo_link}>{c.pricing.live.button}</a>
+          </div>
+        </div>
+        <div class="extras">
+          {c.pricing.extras.map((e: any) => (
+            <div><p class="extra-title">{e.title}</p><p class="quiet small" set:html={inline(e.text)} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap narrow block">
+      <h2 class="display">{c.faq.heading}</h2>
+      <div class="faq">
+        {c.faq.items.map((f: any) => (
+          <details><summary>{f.q}</summary><p class="soft" set:html={inline(f.a)} /></details>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap closing-wrap">
+      <div class="closing">
+        <div>
+          <p class="display closing-title">{c.closing.heading}</p>
+          <p class="soft">{c.closing.text}</p>
+        </div>
+        <div class="buttons">
+          <a class="btn" href="#pricing">{c.closing.button}</a>
+          <a class="btn-line" href={url(c.free_link)}>{c.closing.button_free}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .cetc h2.display { margin: 0; font-size: clamp(28px, 4vw, 34px); line-height: 1.2; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--teal-text); }
+  .eyebrow.muted { color: var(--ink-quiet); }
+  .soft { color: var(--ink-soft); line-height: 1.65; margin: 0; }
+  .quiet { color: var(--ink-quiet); }
+  .small { font-size: 14px; margin: 0; }
+  .big-text { font-size: 17px; line-height: 1.7; }
+  .center { text-align: center; }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .stack.tight { gap: 12px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px; align-items: start; }
+  .band { background: #0a1215; border-top: 1px solid #12252a; border-bottom: 1px solid #12252a; padding: 72px 0; }
+  .block { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 14px; }
+  .narrow { max-width: 960px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn.glow { box-shadow: 0 0 24px rgba(58, 159, 179, .35); padding: 16px 28px; }
+  .btn-line { display: inline-block; padding: 14px 24px; border-radius: 10px; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .btn-line:hover { border-color: var(--teal); color: #fff; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding-bottom: 56px; }
+  .hero > .wrap { position: relative; }
+  .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: 60% 50%; filter: hue-rotate(95deg) saturate(.5) brightness(.4); }
+  .hero-fade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 30%, rgba(5, 9, 11, .55) 75%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px; align-items: center; padding-top: 48px; }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; }
+  .hero h1 { margin: 0; font-size: clamp(36px, 5vw, 50px); line-height: 1.12; }
+  .lead { margin: 0; font-size: 19px; line-height: 1.65; color: #c2ced2; }
+  .video-col { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .video-col .video-embed { margin: 0; border: 1px solid var(--line-strong); border-radius: 16px; }
+  .facts { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .facts li { background: rgba(11, 20, 23, .92); padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .facts .big { font-family: var(--display); font-size: 22px; color: #fff; }
+
+  .first-quote { max-width: 900px; padding-top: 16px; padding-bottom: 56px; text-align: center; }
+  .first-quote blockquote { margin: 0; font-size: 21px; line-height: 1.6; font-style: italic; color: var(--ink); }
+  .first-quote .who { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--teal-text); }
+
+  .lang { padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+  .lang strong { font-size: 18px; font-weight: 600; color: #fff; }
+
+  .pillars { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .pillar { padding: 26px; border-radius: 18px; }
+  .pillar-title { margin: 0 0 14px; font-family: var(--display); font-size: 20px; color: var(--teal); }
+  .pillar ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; color: #d5dde0; }
+
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 15px; }
+  .small-chips li { padding: 8px 14px; font-size: 14px; background: var(--panel); border-color: var(--line); color: var(--ink-soft); }
+  .rung { padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); border-radius: 14px; }
+  .rung strong { font-size: 17px; font-weight: 600; color: #fff; }
+  .rung .step { font-size: 13px; color: var(--ink-quiet); }
+  .rung.here { border-color: var(--teal); background: linear-gradient(135deg, #0f2329, var(--panel) 60%); }
+  .rung.here .step { color: var(--teal-text); }
+
+  .intro { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
+  .modules { display: flex; flex-direction: column; gap: 12px; }
+  .module { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .module[open] { border-color: var(--line-strong); }
+  .module.bonus { border-style: dashed; border-color: var(--line-strong); }
+  .module summary, .faq summary { cursor: pointer; list-style: none; }
+  .module summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
+  .module summary { padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
+  .module .num { font-family: var(--display); color: var(--teal); font-size: 18px; width: 34px; flex: none; }
+  .module .name { flex: 1; font-size: 17px; font-weight: 600; color: #fff; }
+  .module :global(.chev) { flex: none; transition: transform .2s; }
+  .module[open] :global(.chev) { transform: rotate(90deg); }
+  .module p { margin: 0; padding: 0 22px 20px 72px; font-size: 15px; line-height: 1.65; color: #c2ced2; }
+  .free-tag { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(58, 159, 179, .18); color: var(--teal-text); vertical-align: middle; }
+
+  .instructor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px; align-items: center; max-width: 1100px; }
+  .portrait { width: 100%; max-width: 340px; height: auto; justify-self: center; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+
+  .quotes { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; }
+  .quote { margin: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .quote blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: #d5dde0; }
+  .quote figcaption { font-size: 13px; font-weight: 600; color: var(--ink-quiet); }
+  .quote.featured { grid-row: span 2; border-color: var(--line-strong); border-radius: 18px; background: linear-gradient(135deg, #0f2329, var(--panel) 60%); padding: 26px 28px; }
+  .quote.featured blockquote { font-size: 17px; line-height: 1.65; color: var(--ink); }
+  .quote.featured figcaption { color: var(--teal-text); }
+
+  #pricing { position: relative; scroll-margin-top: 20px; }
+  #enrollnow { position: absolute; top: 0; }
+  .pricing { max-width: 1100px; display: flex; flex-direction: column; gap: 26px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 22px; }
+  .plan { padding: 30px; border-radius: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .plan.main { border-color: var(--teal); background: linear-gradient(160deg, #0f2329, var(--panel) 55%); }
+  .price { margin: 0; font-family: var(--display); font-size: 44px; color: #fff; }
+  .price span { font-size: 18px; color: var(--ink-quiet); }
+  .plan-name { margin: 0; font-family: var(--display); font-size: 28px; line-height: 1.25; color: #fff; }
+  .tick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: #d5dde0; }
+  .tick-list li { display: flex; gap: 10px; }
+  .tick-list :global(svg) { flex: none; }
+  .center-btn { margin-top: auto; text-align: center; }
+  .extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+  .extras > div { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .extra-title { margin: 0; font-weight: 600; color: #fff; }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0 16px; }
+  .faq summary { padding: 10px 0; font-size: 17px; font-weight: 600; color: #fff; }
+
+  .closing-wrap { max-width: 1100px; padding-bottom: 80px; }
+  .closing { border: 1px solid var(--line-strong); border-radius: 18px; padding: 30px 34px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #0f2329, var(--panel) 60%); }
+  .closing-title { margin: 0 0 6px; font-size: 24px; }
+</style>
