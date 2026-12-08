@@ -67,7 +67,7 @@ tree_club:
   # Wording assumes the proposed RSVP format; change it if the Tree Club stays weekly and open.
   text: "A live hour for Q&A and real-life situations, each with its own topic. Save a seat and send your question in advance."
   button: "Save a seat"
-  link: "[TREE CLUB RSVP LINK]"
+  link: "https://beyondcmc.kit.com/5d9993e26f"
 
 latest:
   title: "Latest Leaflets"

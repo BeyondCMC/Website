@@ -26,4 +26,4 @@ So, what is behind these three words which is so descriptive? Here is my 10-minu
 <div class="video-embed"><iframe src="https://player.vimeo.com/video/687445490?dnt=1" title="What is CMC" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
 
 
-If you want to know more about CMC, check out my (coming soon) [CMC Essentials Training course](https://school.beyondcmc.com/p/cmc-essentials-tier1):
+If you want to know more about CMC, check out my (coming soon) [CMC Essentials Training course](/cmc-essentials-training-course):

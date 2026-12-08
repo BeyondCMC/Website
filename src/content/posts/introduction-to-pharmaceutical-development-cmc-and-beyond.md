@@ -85,6 +85,6 @@ Beyond CMC is set on a mission to curate Knowledge and Know-how on Pharmaceutica
 
 To get notified with new content- you are invited to subscribe to the mailing list below, or follow Beyond CMC on [Reddit](https://www.reddit.com/r/BeyondCMC/), [Linkedin](https://www.linkedin.com/company/beyondcmc/)and [Facebook](https://www.facebook.com/beyondcmc).
 
-Check out the free mini-course on the Pharmaceutical Development Journey- See more details in the [Online Courses page](https://school.beyondcmc.com).
+Check out the free mini-course on the Pharmaceutical Development Journey- See more details in the [Online Courses page](/#ladder).
 
 [Subscribe](https://www.beyondcmc.com/subscribe-page)

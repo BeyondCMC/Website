@@ -21,7 +21,7 @@ The three cornerstones of CMC: Chemistry, Manufacturing and Controls, are interc
 
 In this talk, we draw the lines forming these pillars, and see how they lay the foundations of our work in CMC development.
 
-It is one of the opening lectures in the upcoming CMC Essentials Training Course- [see more details here](https://school.beyondcmc.com/p/cmc-essentials-tier1).
+It is one of the opening lectures in the upcoming CMC Essentials Training Course- [see more details here](/cmc-essentials-training-course).
 
 <div class="video-embed"><iframe src="https://player.vimeo.com/video/695694093?dnt=1" title="The CMC triangle" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
 
