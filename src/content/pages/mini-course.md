@@ -1,47 +1,143 @@
 ---
-title: "Mini-course: Intro to Drug Development and CMC | BeyondCMC"
-description: "In this mini-course, we will explore the field of Pharmaceutical Development, with special attention to CMC, Chemistry, Manufacutirng and Controls, which is the aspect of MAKING Pharmaceutical grade products."
+# MINI COURSE SALES PAGE TEXT · beyondcmc.com/mini-course
+# Edit the words between the quotes. Keep the names before the colons as they are.
+# **double stars** make text bold, [words](link) makes a link. Inside the text, use curly quotes “ ” instead of straight ones.
+# The old page text is kept in the folder "Mini Course Old" at the top of the repository.
+
+title: "The Full Story of CMC: mini course"
+description: "The Full Story of CMC, a two-hour on-demand mini course by Beyond CMC: a high-level orientation to CMC (Chemistry, Manufacturing and Controls) and Module 3 of the CTD. No prior knowledge needed."
+
+buy_link: "https://subscribe.beyondcmc.com/products/cmc-essentials-module2"
+free_link: "/#start"
+essentials_link: "/cmc-essentials-training-course"
+
+hero:
+  eyebrow: "Mini course · Module 2 of CMC Essentials"
+  headline: "The Full Story of CMC"
+  subline: "a.k.a. CTD Module 3"
+  text: "Get a high-level orientation to CMC. In this mini course, we map out the full picture: the rules, the product, how it is made and how its quality is assured. In about two hours."
+  button: "Buy · €150"
+  button_free: "Start with the free crash course"
+  small_print: "On-demand, start any day · no prior knowledge needed"
+  inside_title: "Inside the mini course"
+  inside:
+    - "The Regulatory framework of CMC"
+    - "The Product: Chemistry, Biology and QTPP"
+    - "Manufacturing Ops, Development and GMP"
+    - "Quality: Controls, Assurance and Design (or… QC, QA and QbD)"
+  facts:
+    - big: "~2 hours"
+      small: "Video lessons, on-demand"
+    - big: "1 month"
+      small: "Tree Club: live Q&A"
+    - big: "No prior"
+      small: "knowledge needed"
+    - big: "€150"
+      small: "One-time payment"
+
+discuss:
+  heading: "We discuss"
+  cards:
+    - title: "The Regulatory framework of CMC"
+      points:
+        - "Key guidelines and how to use them"
+        - "Highlights on GMP"
+        - "Module 3 of the [CTD](https://www.ich.org/page/ctd)"
+        - "Phase-appropriate GMP"
+    - title: "The main pillars of CMC"
+      points:
+        - "Types of drug products: from small molecules to cell therapies, and from pills to parenterals"
+        - "Manufacturing processes (upstream, downstream, aseptic and all that's in-between)"
+        - "Quality Controls, Quality Assurance and of course, Quality by Design"
+
+audience:
+  heading: "Who is this course for?"
+  text: "This course assumes **no prior knowledge** in Drug Development and/or CMC."
+  groups:
+    - title: "Professionals who need a quick catch-up on CMC"
+      roles:
+        - "Management and Business Development teams"
+        - "Non-CMC R&D"
+        - "Medical experts"
+        - "Upper management"
+        - "Computer and data scientists, joining Pharmaceutical Development as the industry moves towards Pharma 4.0"
+    - title: "Newcomers to the field are welcome!"
+      roles:
+        - "Students in Science and Engineering who want to know what there is to know, and understand the professional directions they encounter"
+        - "Professionals from other fields joining Drug Development, who need a quick tour"
+  ladder_title: "Where it fits"
+  ladder:
+    - step: "Step 1 · free"
+      name: "The Journey of Drug Development crash course"
+      text: "New to Pharma? Start with the big picture."
+      link: "/#start"
+    - step: "Step 2 · you are here"
+      name: "The Full Story of CMC"
+      text: "The whole field on one map, in about two hours."
+      here: true
+    - step: "Step 3 · ~15 hours"
+      name: "CMC Essentials"
+      text: "Work in CMC, or about to? The full course."
+      link: "/cmc-essentials-training-course"
+
+curriculum:
+  eyebrow: "Curriculum"
+  heading: "What's in the course"
+  modules:
+    - number: "01"
+      name: "The Journey of Drug Development"
+      free: true
+      text: "Also available for free, as the crash course."
+      topics:
+        - "The Clinical Phases"
+        - "Drug manufacturing and CMC"
+        - "The Regulatory Framework of Drug Development"
+        - "Career paths in Pharma"
+    - number: "02"
+      name: "The Full Story of CMC"
+      topics:
+        - "The Regulatory Framework of CMC"
+        - "The Product: Chemistry, Biology and QTPP"
+        - "Manufacturing Ops, Development and GMP"
+        - "Quality: Controls, Assurance and Design (or… QC, QA and QbD)"
+  more: "The rest of the modules belong to the [CMC Essentials Training Course](/cmc-essentials-training-course)."
+
+instructor:
+  eyebrow: "Your instructor"
+  name: "Raz Eliav"
+  photo: "images/raz-portrait.webp"
+  text: "A CMC Development and Regulatory Affairs professional working with startups at all phases of development, and of diverse product modalities, mostly biologicals and advanced therapies."
+  link_text: "More about Raz"
+  link: "/about"
+
+pricing:
+  heading: "One price, everything included"
+  label: "Self-paced · on-demand"
+  price: "€150"
+  currency: "EUR"
+  includes:
+    - "~2 hours of video lessons, available on-demand"
+    - "1-month access to the Tree Club: our live Q&A sessions on Zoom"
+    - "Module 1, The Journey of Drug Development, included"
+  button: "Buy now"
+  small_print: "Credit card or PayPal"
+  next: "Want the full depth? See the [CMC Essentials Training Course](/cmc-essentials-training-course)."
+
+faq:
+  heading: "Questions"
+  items:
+    - q: "Do I need any background?"
+      a: "No. The course assumes no prior knowledge in Drug Development or CMC."
+    - q: "How long does it take?"
+      a: "About two hours of video, on-demand. Watch it in one evening, or spread it over a week."
+    - q: "How is it different from CMC Essentials?"
+      a: "The mini course is Module 2 of CMC Essentials: the full map of CMC at a high level. CMC Essentials goes through every part of that map in depth, in ten modules and about 15 hours."
+    - q: "Can I try something first?"
+      a: "Yes. Module 1 is free as the [crash course](/#start)."
+
+closing:
+  heading: "Ready for the full story?"
+  text: "Or start with the free crash course, and decide later."
+  button: "Buy now"
+  button_free: "Start the free crash course"
 ---
-### Get a high-level orientation to CMC
- in our mini-course:
-
-## The Full Story of CMC
- a.k.a CTD Module 3
-
-In this mini-course, we map out the full picture of CMC.
-
-We discuss:
-
-- The Regulatory framework of CMC:   Key guidelines and how to use them   Highlights on GMP   Module 3 of the CTD   Phase-appropriate GMP
-
-- We expand on the main pillars of CMC and review:   Types of drug products- from small molecules, to cell therapies, and from pills to parenterals.   Manufacturing processes (Upstream, downstream, aseptic and all that's in-between)   Quality controls, Quality Assurance and of course- Quality by Design
-
-#### Who Is This Course For?
-
-**This course assumes no prior** **knowledge****in Drug Development and/or CMC:**
-
-Ideal for professionals in the field, that need a quick catch-up on CMC:
-
-- Management and Business Development teams
-- Non-CMC R&D
-- Medical experts
-- Upper management
-- Computer and data scientists, joining the Pharmaceutical Development world as part of the industry transition towards Pharma 4.0
-
-**Newcomers to the field are welcome!**
-
-- Students in Science and Engineering fields who wish to know what there is to know and understand the professional directions they encounter
-- Professionals from other fields, joining Drug Development and need a quick tour to the field.
-
-## Curriculum and Housekeeping
-
-****Module 1 - The Journey of Drug Development- [also available for free](https://crashcourse.beyondcmc.com)
-
-- The Clinical Phases    Drug manufacturing and CMC   The Regulatory Framework of Drug Development   Career paths in Pharma
-- Module 2 - The Full Story of CMC   The Regulatory Framework of CMC   The Product- Chemistry, Biology and QTPP   Manufacturing Ops, Development and GMPe   Quality: Controls, Assurance and Design (or.. QC, QA and QBD)
-
-- The rest of the modules belong to the [CMC Essentials Training Course](https://www.beyondcmc.com/cmc-essentials-training-course)
-
-- The course is **self-paced interactive** and includes:   ~2 hrs of ****Video-lessons are available on-demand    1-month access to **The Treeclub**- our Live weekly meeting for Q&A  (Usually Thursdays @ 15:00 CET/ 09:00 ET)
-
-[Buy now](https://subscribe.beyondcmc.com/products/cmc-essentials-module2)
