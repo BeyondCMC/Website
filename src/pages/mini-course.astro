@@ -137,6 +137,7 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
         </ul>
         <a class="btn center-btn" href={c.buy_link}>{c.pricing.button}</a>
         <p class="quiet small center">{c.pricing.small_print}</p>
+            {c.pricing.terms && <p class="quiet small center" set:html={inline(c.pricing.terms)} />}
       </div>
       <p class="quiet center" set:html={inline(c.pricing.next)} />
     </section>

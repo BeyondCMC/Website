@@ -181,6 +181,7 @@ pricing:
       - "Course completion certificate"
     button: "Enroll now"
     small_print: "Credit card or PayPal"
+    terms: "14 days to change your mind, full refund. [Terms of sale](/terms-and-conditions#terms-of-sale)"
   live:
     label: "Live online · twice a year"
     name: "With Educo Life Sciences"
@@ -188,11 +189,11 @@ pricing:
     button: "See dates and register at Educo"
   extras:
     - title: "Is your employer paying?"
-      text: "[Get the course brochure](mailto:public@beyondcmc.com?subject=Brochure%20for%20CMC%20Essentials%20Training%20Course) to share with your manager. Payment by wire is possible."
+      text: "[Get the course brochure](mailto:Office@beyondcmc.com?subject=Brochure%20for%20CMC%20Essentials%20Training%20Course) to share with your manager. Payment by wire is possible."
     - title: "Training a team?"
-      text: "Group pricing is available. [Contact us for details](mailto:Public@BeyondCMC.com?subject=CMC%20Essentials%20for%20companies)."
+      text: "Group pricing is available. [Contact us for details](mailto:Office@BeyondCMC.com?subject=CMC%20Essentials%20for%20companies)."
     - title: "Students, people between jobs, emerging markets"
-      text: "[Ask for a scholarship](mailto:Public@BeyondCMC.com?subject=Scholarship%20for%20CMC%20Essentials%20Training%20Course%20%28Ref:%20WI_10%29). Include your LinkedIn profile if you have one, your country, and your academic or work status."
+      text: "[Ask for a scholarship](mailto:Office@BeyondCMC.com?subject=Scholarship%20for%20CMC%20Essentials%20Training%20Course%20%28Ref:%20WI_10%29). Include your LinkedIn profile if you have one, your country, and your academic or work status."
 
 faq:
   heading: "Questions"

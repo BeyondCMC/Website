@@ -121,6 +121,7 @@ pricing:
     - "Module 1, The Journey of Drug Development, included"
   button: "Buy now"
   small_print: "Credit card or PayPal"
+  terms: "14 days to change your mind, full refund. [Terms of sale](/terms-and-conditions#terms-of-sale)"
   next: "Want the full depth? See the [CMC Essentials Training Course](/cmc-essentials-training-course)."
 
 faq:

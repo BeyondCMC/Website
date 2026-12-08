@@ -9,6 +9,7 @@ const footer = (home?.data as any)?.footer ?? { tagline: '', links: [] };
     <div style="display:flex;flex-direction:column;gap:10px">
       <img src={url('images/logo.png')} alt="Beyond CMC" width="177" height="32" style="height:32px;width:auto;align-self:flex-start" />
       <span>{footer.tagline}</span>
+      {footer.company && <span style="font-size:13px;opacity:.75">{footer.company}</span>}
     </div>
     <nav aria-label="Footer">
       {footer.links.map((l: { text: string; link: string }) => <a href={url(l.link)}>{l.text}</a>)}

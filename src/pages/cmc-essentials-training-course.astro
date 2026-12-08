@@ -167,6 +167,7 @@ const chev = `<svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-
             </ul>
             <a class="btn center-btn" href={c.buy_link}>{c.pricing.on_demand.button}</a>
             <p class="quiet small center">{c.pricing.on_demand.small_print}</p>
+            {c.pricing.on_demand.terms && <p class="quiet small center" set:html={inline(c.pricing.on_demand.terms)} />}
           </div>
           <div class="card plan">
             <p class="eyebrow">{c.pricing.live.label}</p>
