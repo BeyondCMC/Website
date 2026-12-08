@@ -34,7 +34,7 @@ Version date: 8 December 2026. The previous version (12 December 2021) was writt
 
 ### 1. Who is responsible
 
-Beyond CMC, Raz Eliav, Israel. Email: [Public@BeyondCMC.com](mailto:Public@BeyondCMC.com)
+Beyond CMC, Raz Eliav, Denmark. Email: [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com)
 
 ### 2. What I collect, and why
 
@@ -61,7 +61,7 @@ Your email address stays on my list until you unsubscribe or ask me to delete it
 
 ### 6. Your rights
 
-Wherever you live, you can ask me to show you, correct or delete your data, to stop using it, or to give you a copy. Just email [Public@BeyondCMC.com](mailto:Public@BeyondCMC.com), and I will answer within 30 days. If you live in the EU, UK, Switzerland, Norway, Liechtenstein or Iceland, you also have the right to complain to your local data protection authority: [list of EU authorities](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en), [Switzerland](https://www.edoeb.admin.ch/edoeb/en/home.html).
+Wherever you live, you can ask me to show you, correct or delete your data, to stop using it, or to give you a copy. Just email [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com), and I will answer within 30 days. If you live in the EU, UK, Switzerland, Norway, Liechtenstein or Iceland, you also have the right to complain to a data protection authority, in Denmark [Datatilsynet](https://www.datatilsynet.dk/english), or where you live: [list of EU authorities](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en), [Switzerland](https://www.edoeb.admin.ch/edoeb/en/home.html).
 
 ### 7. Children
 
