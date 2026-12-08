@@ -18,6 +18,7 @@ hero:
   # Welcome video from the crash course (Vimeo). Delete the line to hide it.
   video: "https://player.vimeo.com/video/837015843?h=5a98336a2d&dnt=1"
   video_title: "Welcome to the crash course"
+  video_button: "Subscribe now"
   lessons_title: "4 days, 4 lessons"
   lessons:
     - "The clinical phases"

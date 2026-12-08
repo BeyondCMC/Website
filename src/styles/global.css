@@ -104,3 +104,7 @@ a:hover { color: var(--teal-hover); }
   .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
   .free-tag { padding: 6px 12px; }
 }
+
+/* Orange call to action, from the old Wix site (rgba(253,181,43)) */
+.btn-orange { background: #fdb52b !important; color: #1a1205 !important; border-color: #fdb52b !important; box-shadow: 0 0 22px rgba(253,181,43,.28); }
+.btn-orange:hover { background: #ffc552 !important; }
