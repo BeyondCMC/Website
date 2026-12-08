@@ -64,10 +64,8 @@ leaflets:
 
 tree_club:
   title: "The Tree Club"
-  # Wording assumes the proposed RSVP format; change it if the Tree Club stays weekly and open.
-  text: "A live hour for Q&A and real-life situations, each with its own topic. Save a seat and send your question in advance."
-  button: "Save a seat"
-  link: "https://beyondcmc.kit.com/5d9993e26f"
+  # No button on purpose: the Tree Club invitation reaches students by e-mail only (Raz, 8 Dec).
+  text: "A live hour on Zoom for Q&A and real-life situations, each with its own topic. For Beyond CMC students: your invitation comes by e-mail."
 
 latest:
   title: "Latest Leaflets"
