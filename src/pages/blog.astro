@@ -16,7 +16,7 @@ const page = (await getEntry('pages', 'blog'))?.data as any ?? {};
     {page.daily && (
       <div style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;margin-top:6px">
         <p class="quiet" style="margin:0;font-size:15px" set:html={inline(page.daily.text)} />
-        <SignupForm button={page.daily.button} maxWidth="520px" formId="4871213" tags={['3546294']} source="website-daily" />
+        <SignupForm button={page.daily.button} maxWidth="520px" formId="4871213" tags={['3546294']} source="website-daily" note={page.daily.consent} />
       </div>
     )}
   </section>

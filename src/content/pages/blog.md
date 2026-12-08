@@ -9,4 +9,5 @@ daily:
   # Kit's automation then sends the crash course to anyone who hasn't had it.
   text: "Get each new Leaflet by email, the morning it comes out. New here? The free crash course comes with it."
   button: "Send me the Daily Leaflets"
+  consent: "You’ll get the Daily Leaflets and, now and then, a note about my courses. No ads, and your email is never sold. Unsubscribe anytime. [Privacy policy](/terms-and-conditions)"
 ---
