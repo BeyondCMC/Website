@@ -23,7 +23,7 @@ hero:
   video_caption: "A quick word of introduction to the course content"
   facts:
     - big: "10 modules"
-      small: "+ 2 bonuses, incl. hands-on AI"
+      small: "+ 2 bonuses, incl. a live AI session"
     - big: "~15 hours"
       small: "Short videos, at your pace"
     - big: "12 months"
@@ -135,9 +135,9 @@ curriculum:
       bonus: true
       text: "The hidden cost of outsourcing, and how knowledge flows in a virtual pharma company. Knowledge management and Quality Risk Management under one roof, the eQMS as a powerhouse, and best practices for service receivers and providers."
     - number: "+"
-      name: "Hands-on bonus: Digital transformation and smart use of AI"
+      name: "Live hands-on bonus: Digital transformation and smart use of AI"
       bonus: true
-      text: "A practical session, laptops open. Build your own CMC second brain, so knowledge from projects, guidelines and CDMO reports stays findable and connected. Then put AI to work on everyday CMC tasks, like summarizing a guideline, drafting a section of Module 3 or comparing batch data, while keeping your data safe and the regulators satisfied."
+      text: "A live, practical session on Zoom, laptops open. Build your own CMC second brain, so knowledge from projects, guidelines and CDMO reports stays findable and connected. Then put AI to work on everyday CMC tasks, like summarizing a guideline, drafting a section of Module 3 or comparing batch data, while keeping your data safe and the regulators satisfied."
 
 instructor:
   eyebrow: "Meet the instructor"
@@ -175,7 +175,7 @@ pricing:
     currency: "EUR"
     includes:
       - "All 10 modules + the bonus module (~15 hours)"
-      - "Hands-on bonus session: digital transformation and smart use of AI"
+      - "Live hands-on bonus session: digital transformation and smart use of AI"
       - "12 months in the training portal: Q&A forum and extra resources"
       - "The Tree Club: live Q&A sessions on Zoom"
       - "Course completion certificate"
