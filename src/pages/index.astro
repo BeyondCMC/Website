@@ -39,7 +39,7 @@ const schema = [
       <img src={url('images/logo.png')} alt="Beyond CMC" width="560" height="102" class="hero-logo" />
       <h1 class="display hero-title">{t.hero.headline}</h1>
       <p class="hero-intro" set:html={inline(t.hero.intro)} />
-      <SignupForm label={t.hero.email_label} placeholder={t.hero.email_placeholder} button={t.hero.button} />
+      <SignupForm id="subscribe" label={t.hero.email_label} placeholder={t.hero.email_placeholder} button={t.hero.button} />
       <p class="quiet" style="margin:0;font-size:13px">{t.hero.small_print}</p>
     </div>
     <div class="lessons">
@@ -55,7 +55,7 @@ const schema = [
         <p set:html={inline(t.hero.teacher)} />
       </div>
     </div>
-    {t.hero.video_button && <div style="text-align:center;margin-top:28px"><a class="btn btn-orange" href="#start" style="padding:14px 30px">{t.hero.video_button}</a></div>}
+    {t.hero.video_button && <div style="text-align:center;margin-top:28px"><a class="btn btn-orange" href="#subscribe" style="padding:14px 30px">{t.hero.video_button}</a></div>}
   </section>
 
   <section id="ladder" class="wrap section">

@@ -1,13 +1,13 @@
 ---
 // The crash course signup. Posts straight to Kit once KIT_CRASH_COURSE_FORM_ID is set.
 import { KIT_CRASH_COURSE_FORM_ID, inline } from '../lib/site';
-interface Props { label?: string; placeholder?: string; button?: string; maxWidth?: string; formId?: string; tags?: string[]; source?: string; note?: string; orange?: boolean }
-const { label = 'Your email', placeholder = 'you@company.com', button = 'Start the free course', maxWidth = '560px', formId = KIT_CRASH_COURSE_FORM_ID, tags = [], source = 'website', orange = formId === KIT_CRASH_COURSE_FORM_ID, note = 'You’ll get the 4 free lessons, then a few Leaflets and, now and then, a note about my courses. No ads, and your email is never sold. Unsubscribe anytime. [Privacy policy](/terms-and-conditions)' } = Astro.props;
+interface Props { label?: string; placeholder?: string; button?: string; maxWidth?: string; formId?: string; tags?: string[]; source?: string; note?: string; orange?: boolean; id?: string }
+const { label = 'Your email', placeholder = 'you@company.com', button = 'Start the free course', maxWidth = '560px', formId = KIT_CRASH_COURSE_FORM_ID, tags = [], source = 'website', id, orange = formId === KIT_CRASH_COURSE_FORM_ID, note = 'You’ll get the 4 free lessons, then a few Leaflets and, now and then, a note about my courses. No ads, and your email is never sold. Unsubscribe anytime. [Privacy policy](/terms-and-conditions)' } = Astro.props;
 const action = formId
   ? `https://app.kit.com/forms/${formId}/subscriptions`
   : undefined;
 ---
-<form class="signup" method="post" action={action} style={`max-width:${maxWidth}`}>
+<form id={id} class="signup" method="post" action={action} style={`max-width:${maxWidth}`}>
   <label>
     {label}
     <input type="email" name="email_address" required placeholder={placeholder} autocomplete="email" />
