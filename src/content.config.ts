@@ -41,4 +41,26 @@ const pages = defineCollection({
     .passthrough(),
 });
 
-export const collections = { posts, pages };
+// CMC Rabbit Hole: one Markdown file per question in src/content/rabbit-hole/<slug>.md
+const rabbitHole = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/rabbit-hole' }),
+  schema: z.object({
+    question: z.string(),
+    lead: z.string(),
+    module: z.number(),
+    session: z.number(),
+    part: z.number(),
+    part_title: z.string(),
+    slides: z.string().default(''),
+    live: z.boolean().default(false),
+    order: z.number(),
+    material_type: list,
+    dmcs: list,
+    r1: list,
+    r2: list,
+    governance: list,
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, pages, 'rabbit-hole': rabbitHole };

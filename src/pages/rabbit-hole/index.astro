@@ -1,0 +1,101 @@
+---
+// The CMC Rabbit Hole hub. Words: src/content/pages/rabbit-hole.md
+import Base from '../../layouts/Base.astro';
+import { url, inline } from '../../lib/site';
+import { rabbitHole, modulePath } from '../../lib/rabbit-hole';
+
+const { text: t, qs, count } = await rabbitHole();
+const picks = t.start_with.map((id: string) => qs.find((q) => q.id === id)).filter(Boolean);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.title, description: t.description, url: 'https://www.beyondcmc.com/rabbit-hole' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beyond CMC', item: 'https://www.beyondcmc.com/' },
+    { '@type': 'ListItem', position: 2, name: t.title, item: 'https://www.beyondcmc.com/rabbit-hole' },
+  ] },
+];
+---
+<Base title={`${t.title} | Beyond CMC`} description={t.description} schema={schema}>
+  <section class="rh-hero">
+    <div class="rh-bg" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+    <div class="rh-fade" aria-hidden="true"></div>
+    <div class="rh-hero-in">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1 class="display rh-title">{t.title}</h1>
+      <p class="rh-intro" set:html={inline(t.intro)} />
+      <p class="rh-count">{t.count_line.replace('{n}', String(qs.length))}</p>
+    </div>
+  </section>
+
+  <div class="wrap rh-body">
+    <section aria-labelledby="start-h">
+      <h2 id="start-h" class="display rh-h2">{t.start_heading}</h2>
+      <div class="rh-picks">
+        {picks.map((q: any) => (
+          <a class="rh-pick" href={url(`${modulePath(q.data.module)}#${q.id}`)}>
+            <span class="rh-pick-q">{q.data.question}</span>
+            <span class="rh-pick-lead" set:html={inline(q.data.lead)} />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="mods-h">
+      <h2 id="mods-h" class="display rh-h2">{t.modules_heading}</h2>
+      <div class="rh-mods">
+        {t.modules.map((m: any) => count(m.number) > 0 ? (
+          <a class="rh-mod" href={url(modulePath(m.number))}>
+            <span class="eyebrow">Module {m.number}</span>
+            <strong class="display rh-mod-title">{m.title}</strong>
+            {m.teaser && <span class="rh-mod-teaser">{m.teaser}</span>}
+            <span class="rh-mod-count">{count(m.number)} questions →</span>
+          </a>
+        ) : (
+          <div class="rh-mod rh-soon">
+            <span class="eyebrow">Module {m.number}</span>
+            <strong class="display rh-mod-title">{m.title}</strong>
+            <span class="rh-mod-count">{t.soon_label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="rh-card" aria-label={t.crash_course.heading}>
+      <div>
+        <p class="display rh-card-h">{t.crash_course.heading}</p>
+        <p class="rh-card-t">{t.crash_course.text}</p>
+      </div>
+      <a class="btn" href={url(t.crash_course.link)}>{t.crash_course.button}</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .rh-hero { position: relative; overflow: hidden; border-bottom: 1px solid #12252a; }
+  .rh-bg { position: absolute; inset: 0; background-size: cover; background-position: 70% 50%; filter: hue-rotate(95deg) saturate(.5) brightness(.45); }
+  .rh-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,9,11,.35), var(--bg) 92%); }
+  .rh-hero-in { position: relative; max-width: 960px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; gap: 20px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-text); }
+  .rh-title { margin: 0; font-size: clamp(40px, 7vw, 64px); line-height: 1.05; }
+  .rh-intro { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.7; color: #d5dde0; }
+  .rh-count { margin: 0; font-size: 15px; color: var(--ink-quiet); }
+  .rh-body { max-width: 1080px; padding-top: 56px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 56px; }
+  .rh-h2 { margin: 0 0 18px; font-size: 28px; }
+  .rh-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .rh-pick { text-decoration: none; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
+  .rh-pick:hover { border-color: var(--line-strong); }
+  .rh-pick-q { font-size: 17px; font-weight: 600; color: #fff; }
+  .rh-pick-lead { font-family: var(--display); font-size: 17px; line-height: 1.4; color: var(--teal-hover); }
+  .rh-mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .rh-mod { text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; }
+  .rh-mod:hover { border-color: var(--teal); color: var(--ink); }
+  .rh-mod-title { font-size: 22px; line-height: 1.25; font-weight: 400; }
+  .rh-mod-teaser { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .rh-mod-count { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--teal-text); }
+  .rh-soon { background: #080f11; border: 1px dashed var(--line); color: var(--ink-quiet); }
+  .rh-soon .eyebrow, .rh-soon .rh-mod-count { color: var(--ink-quiet); }
+  .rh-soon .rh-mod-title { font-size: 20px; color: #b7c3c7; }
+  .rh-card { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .rh-card > div { flex: 1 1 420px; }
+  .rh-card-h { margin: 0 0 8px; font-size: 22px; }
+  .rh-card-t { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+</style>
