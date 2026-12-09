@@ -5,14 +5,14 @@
 # The old page text is kept in the folder "CMC Essentials Training Course Old" at the top of the repository.
 
 title: "CMC Essentials Training Course"
-description: "The CMC Essentials training course by Beyond CMC: a wide-scope overview of pharmaceutical development and CMC (Chemistry, Manufacturing and Controls), from the first process to Module 3 of the CTD. On-demand or live with Educo Life Sciences."
+description: "The CMC Essentials Training Course by Beyond CMC: a wide-scope overview of pharmaceutical development and CMC (Chemistry, Manufacturing and Controls), from the first process to Module 3 of the CTD. On-demand or live with Educo Life Sciences."
 
 buy_link: "https://subscribe.beyondcmc.com/products/cmc-essentials-full"
 educo_link: "https://educolifesciences.com/product/cmc-essentials-an-overview-of-cmc-development-training-course/"
 free_link: "/#start"
 
 hero:
-  eyebrow: "CMC Essentials · by Beyond CMC"
+  eyebrow: "CMC Essentials Training Course · by Beyond CMC"
   headline: "Master the fundamentals of CMC development"
   text: "The whole field on one map: what people in CMC actually do, why the regulators ask for it, and how it all ends up in Module 3 of the CTD. So you can speak the same language as your experts, your CDMOs and the authorities."
   button: "Enroll · $1,499"
@@ -86,11 +86,11 @@ audience:
       text: "New to Pharma? Start with the big picture."
       link: "/#start"
     - step: "Step 2 · ~2 hours"
-      name: "The Full Story of CMC"
+      name: "CMC in a Nutshell"
       text: "Work next to CMC? The shorter overview may be enough."
       link: "/mini-course"
     - step: "Step 3 · you are here"
-      name: "CMC Essentials"
+      name: "CMC Essentials Training Course"
       text: "Work in CMC, or about to? This is the full course."
       here: true
 

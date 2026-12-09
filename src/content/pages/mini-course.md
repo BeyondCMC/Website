@@ -4,16 +4,16 @@
 # **double stars** make text bold, [words](link) makes a link. Inside the text, use curly quotes “ ” instead of straight ones.
 # The old page text is kept in the folder "Mini Course Old" at the top of the repository.
 
-title: "The Full Story of CMC: mini course"
-description: "The Full Story of CMC, a two-hour on-demand mini course by Beyond CMC: a high-level orientation to CMC (Chemistry, Manufacturing and Controls) and Module 3 of the CTD. No prior knowledge needed."
+title: "CMC in a Nutshell: mini course"
+description: "CMC in a Nutshell, a two-hour on-demand mini course by Beyond CMC: a high-level orientation to CMC (Chemistry, Manufacturing and Controls) and Module 3 of the CTD. No prior knowledge needed."
 
 buy_link: "https://subscribe.beyondcmc.com/products/cmc-essentials-module2"
 free_link: "/#start"
 essentials_link: "/cmc-essentials-training-course"
 
 hero:
-  eyebrow: "Mini course · Module 2 of CMC Essentials"
-  headline: "The Full Story of CMC"
+  eyebrow: "Mini course · Module 2 of the CMC Essentials Training Course"
+  headline: "CMC in a Nutshell"
   subline: "a.k.a. CTD Module 3"
   text: "Get a high-level orientation to CMC. In this mini course, we map out the full picture: the rules, the product, how it is made and how its quality is assured. In about two hours."
   button: "Buy · $150"
@@ -72,11 +72,11 @@ audience:
       text: "New to Pharma? Start with the big picture."
       link: "/#start"
     - step: "Step 2 · you are here"
-      name: "The Full Story of CMC"
+      name: "CMC in a Nutshell"
       text: "The whole field on one map, in about two hours."
       here: true
     - step: "Step 3 · ~15 hours"
-      name: "CMC Essentials"
+      name: "CMC Essentials Training Course"
       text: "Work in CMC, or about to? The full course."
       link: "/cmc-essentials-training-course"
 
@@ -96,7 +96,7 @@ curriculum:
         - "The Regulatory Framework of Drug Development"
         - "Career paths in Pharma"
     - number: "02"
-      name: "The Full Story of CMC"
+      name: "CMC in a Nutshell"
       topics:
         - "The Regulatory Framework of CMC"
         - "The Product: Chemistry, Biology and QTPP"
@@ -133,13 +133,13 @@ faq:
       a: "No. The course assumes no prior knowledge in Drug Development or CMC."
     - q: "How long does it take?"
       a: "About two hours of video, on-demand. Watch it in one evening, or spread it over a week."
-    - q: "How is it different from CMC Essentials?"
-      a: "The mini course is Module 2 of CMC Essentials: the full map of CMC at a high level. CMC Essentials goes through every part of that map in depth, in ten modules and about 15 hours."
+    - q: "How is it different from the CMC Essentials Training Course?"
+      a: "The mini course is Module 2 of the CMC Essentials Training Course: the full map of CMC at a high level. The CMC Essentials Training Course goes through every part of that map in depth, in ten modules and about 15 hours."
     - q: "Can I try something first?"
       a: "Yes. Module 1 is free as the [crash course](/#start)."
 
 closing:
-  heading: "Ready for the full story?"
+  heading: "Ready for CMC in a nutshell?"
   text: "Or start with the free crash course, and decide later."
   button: "Buy now"
   button_free: "Start the free crash course"

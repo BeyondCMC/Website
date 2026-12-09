@@ -14,7 +14,7 @@ hero:
   email_label: "Your email"
   email_placeholder: "you@company.com"
   button: "Start the free course"
-  small_print: "Module 1 of CMC Essentials · free · unsubscribe anytime"
+  small_print: "Module 1 of the CMC Essentials Training Course · free · unsubscribe anytime"
   # Welcome video from the crash course (Vimeo). Delete the line to hide it.
   video: "https://player.vimeo.com/video/837015843?h=5a98336a2d&dnt=1"
   video_title: "Welcome to the crash course"
@@ -30,7 +30,7 @@ hero:
 ladder:
   eyebrow: "One course, three steps"
   title: "Go as deep as you need"
-  intro: "Each step is a module of CMC Essentials, so nothing you learn is wasted when you go further."
+  intro: "Each step is a module of the CMC Essentials Training Course, so nothing you learn is wasted when you go further."
   steps:
     - label: "Step 1 · Module 1"
       title: "The Journey of Drug Development"
@@ -39,16 +39,16 @@ ladder:
       button: "Start free"
       link: "#start"
     - label: "Step 2 · Module 2"
-      title: "The Full Story of CMC"
+      title: "CMC in a Nutshell"
       details: "~2 hours · $150 · 1 month of Tree Club"
       text: "The whole field on one map. For managers, business development, medical and data people who work next to CMC."
       button: "See Module 2"
       link: "/mini-course"
     - label: "Step 3 · The full course"
-      title: "CMC Essentials"
+      title: "CMC Essentials Training Course"
       details: "~15 hours · $1,499 on-demand, or live with Educo"
       text: "Work confidently in CMC: Module 3 of the CTD, Quality by Design, phase-appropriate GMP and CDMO selection."
-      button: "See CMC Essentials"
+      button: "See the CMC Essentials Training Course"
       link: "/cmc-essentials-training-course"
       highlight: true
 

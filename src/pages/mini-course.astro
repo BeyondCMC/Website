@@ -1,5 +1,5 @@
 ---
-// The mini course sales page (The Full Story of CMC). All words come from src/content/pages/mini-course.md.
+// The mini course sales page (CMC in a Nutshell). All words come from src/content/pages/mini-course.md.
 // Same design as the CMC Essentials page.
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -12,7 +12,7 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: 'The Full Story of CMC (mini course)',
+    name: 'CMC in a Nutshell (mini course)',
     description: c.description,
     url: 'https://www.beyondcmc.com/mini-course',
     provider: { '@type': 'Organization', name: 'Beyond CMC', url: 'https://www.beyondcmc.com' },
