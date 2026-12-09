@@ -44,7 +44,6 @@ const schema = [
     </div>
     <div class="lessons">
       {t.hero.video && <div class="video-embed" style="margin:0 auto 6px;width:100%;max-width:640px"><iframe src={t.hero.video} title={t.hero.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
-      {t.hero.video_button && <a class="btn btn-orange" href="#start" style="align-self:center;padding:14px 30px">{t.hero.video_button}</a>}
       <p class="display" style="margin:0;font-size:17px">{t.hero.lessons_title}</p>
       <ol>
         {t.hero.lessons.map((l: string, i: number) => (
@@ -56,6 +55,7 @@ const schema = [
         <p set:html={inline(t.hero.teacher)} />
       </div>
     </div>
+    {t.hero.video_button && <div style="text-align:center;margin-top:28px"><a class="btn btn-orange" href="#start" style="padding:14px 30px">{t.hero.video_button}</a></div>}
   </section>
 
   <section id="ladder" class="wrap section">
