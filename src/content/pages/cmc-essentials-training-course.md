@@ -180,7 +180,7 @@ pricing:
       - "The Tree Club: live Q&A sessions on Zoom"
       - "Course completion certificate"
     button: "Enroll now"
-    small_print: "Credit card or PayPal"
+    small_print: "Card payment"
     terms: "14 days to change your mind, full refund. [Terms of sale](/terms-of-sale)"
   live:
     label: "Live online · twice a year"

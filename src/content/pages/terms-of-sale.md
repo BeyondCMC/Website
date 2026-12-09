@@ -14,15 +14,15 @@ Access to an on-demand online course, as described on its course page: [CMC Esse
 
 ## 3. Price and payment
 
-Prices are in US dollars and shown on the course page and at checkout, which also shows any VAT. Payment is by credit card or PayPal, through Kit, Stripe and PayPal. Companies can pay by invoice and bank transfer: [ask me](mailto:Office@BeyondCMC.com?subject=Invoice%20for%20a%20course).
+Prices are in US dollars and shown on the course page and at checkout, which also shows any VAT. Payment is by card, through Kit and Stripe. Companies can pay by invoice and bank transfer: [ask me](mailto:Office@BeyondCMC.com?subject=Invoice%20for%20a%20course).
 
 ## 4. Access
 
-After payment you get an email with your login to the training portal (MoodleCloud), normally within one business day. Your access is personal: please don't share your login or pass on the course materials.
+After payment you get an email with your login to the training portal, normally within one business day. Your access is personal: please don't share your login or pass on the course materials.
 
 ## 5. 14 days to change your mind
 
-If you buy as a consumer in the EU, you have 14 days from purchase to cancel, and you get a full refund. Just email [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com?subject=Cancel%20my%20course) within those 14 days, and I refund you within 14 days by the same payment method. Purchases by companies are not covered by this right, but ask me anyway.
+If you buy as a consumer in the EU, you have 14 days from purchase to cancel, and you get a full refund. Just email [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com?subject=Cancel%20my%20course) within those 14 days, and I refund you within 14 days to the same card. Purchases by companies are not covered by this right, but ask me anyway.
 
 ## 6. Live course with Educo
 
