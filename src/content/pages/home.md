@@ -81,7 +81,7 @@ footer:
   # Company details (Danish law asks for these on a site that sells). CVR is a placeholder: replace 5555555.
   company: "Beyond CMC · Raz Eliav · Copenhagen, Denmark · CVR 5555555 · Office@BeyondCMC.com"
   links:
-    - text: "Services (waitlist)"
+    - text: "Services"
       link: "/services"
     - text: "About"
       link: "/about"
