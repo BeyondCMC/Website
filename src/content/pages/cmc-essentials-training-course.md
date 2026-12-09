@@ -181,7 +181,7 @@ pricing:
       - "Course completion certificate"
     button: "Enroll now"
     small_print: "Credit card or PayPal"
-    terms: "14 days to change your mind, full refund. [Terms of sale](/terms-and-conditions#terms-of-sale)"
+    terms: "14 days to change your mind, full refund. [Terms of sale](/terms-of-sale)"
   live:
     label: "Live online · twice a year"
     name: "With Educo Life Sciences"

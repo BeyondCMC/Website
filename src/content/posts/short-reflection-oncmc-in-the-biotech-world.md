@@ -17,7 +17,7 @@ r2: []
 governance: []
 classification_status: draft
 ---
-![](/images/blog/short-reflection-oncmc-in-the-biotech-world/feae53_b7aceecc9500444c887260590d56ec18.jpg)
+![A network of connected white dots and lines on a dark blue background](/images/blog/short-reflection-oncmc-in-the-biotech-world/feae53_b7aceecc9500444c887260590d56ec18.jpg)
 
 CMC, short for "Chemistry, Manufacturing, Controls", puts Chemistry in the spotlight, but it is our mastering of Biology that brought us our latest and most exciting achievements, such as the mRNA vaccines. With the focus shifted from chemical reactions to biological pathways, we are now able to make products that interact with our physiology in increasingly intricate ways.
 

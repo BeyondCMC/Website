@@ -61,7 +61,7 @@ A geneticist once told me that what we have is extremely rare, but at the same t
 
 * Buddha said it first, but I heard it from Steven Folder, in his wonderful (Hebrew) book, “Erut”. Highly recommended.
 
-![](/images/blog/epidermolysis-bullosa-covid-19-and-all-that-s-in-between/293c64_b3711dbee7a14db9aecdf45cecbf8de3.jpg)
+![A white butterfly with black-striped wings resting on a cluster of small green buds](/images/blog/epidermolysis-bullosa-covid-19-and-all-that-s-in-between/293c64_b3711dbee7a14db9aecdf45cecbf8de3.jpg)
 
 **Ever heard of COVID-19 ?**
 

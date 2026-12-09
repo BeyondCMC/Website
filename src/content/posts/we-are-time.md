@@ -27,7 +27,7 @@ As we walk through the arrow of time, we accumulate experience, knowledge, relat
 
 Engineers use the concept of "Area Under the Curve" to describe features of reality, such as the amount of energy that was spent on something. If we designate time as the X-axis, and the Y-axis is the effort we make in that specific life aspect- the area under the curve would be the sum total of our experience during that time.
 
-![](/images/blog/we-are-time/293c64_bbb560e35c0e4d4cbc9623a307512bec.jpg)
+![Slide: "We are time…", a curve of effort over time, with the area under it labelled experience](/images/blog/we-are-time/293c64_bbb560e35c0e4d4cbc9623a307512bec.jpg)
 
 It could be those short-term high-peaks of effort we make (all too often) or the slower, long-term growth when we learn and investigate. Either way, both ends represent a finite amount of experience that eventually becomes part of who we are.
 

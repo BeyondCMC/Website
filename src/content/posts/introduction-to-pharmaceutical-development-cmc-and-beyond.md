@@ -61,7 +61,7 @@ On top of that, there is a mutual run of the companies and regulatory authoritie
 
 The authorities are aware that the regulatory process is highly intricate and is increasingly more nuanced, so they encourage companies to reach out and discuss their data and concerns throughout development. There are many interactions with them throughout development, which culminates in the marketing application. This ongoing interaction is handled by the RA teams and consultants.
 
-![](/images/blog/introduction-to-pharmaceutical-development-cmc-and-beyond/feae53_a444d364e0fd410a8633d11650be7ee3.jpg)
+![A balance scale with "Risk" on one pan and "Benefit" on the other](/images/blog/introduction-to-pharmaceutical-development-cmc-and-beyond/feae53_a444d364e0fd410a8633d11650be7ee3.jpg)
 
 ##### The funnel of Death
 

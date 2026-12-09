@@ -19,7 +19,7 @@ classification_status: draft
 ---
 We've been climbing the CMC Development mountain in the past few weeks, each session we picked a different track...
 
-![](/images/blog/the-top-of-the-mountain/293c64_d8223c40c62d47fb9edcd523af5b43f8.jpg)
+![Slide: the CMC development mountain, from the initial process through process development, clinical manufacturing and validation to the commercial process, alongside drug substance, drug product and analytical development](/images/blog/the-top-of-the-mountain/293c64_d8223c40c62d47fb9edcd523af5b43f8.jpg)
 
 We spent a great deal on Manufacturing Process development - starting with the meaningful transition from the Discovery stage to the 1st GMP batch, following with the evolution of the process until it reaches its final shape, with occasional stops for scale-up, comparability, tech transfers and the endless effort of product characterization and impurity profiling..
 

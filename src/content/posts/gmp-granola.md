@@ -37,4 +37,4 @@ In the oven arena, things have also become more streamlined, as I developed a pr
 
 When I get the chance, I will update this post with my recipe and process- this could be the template of the first Master Batch Record for my GMP Granola! A significant way forward in my GMP compliance level, which at the moment is very low.
 
-![](/images/blog/gmp-granola/feae53_8570b0d33db04f528b36a50fdf79b6e0.jpg)
+![Rows of glass jars of homemade granola with red lids on a kitchen table, with a digital kitchen timer and a notepad in front](/images/blog/gmp-granola/feae53_8570b0d33db04f528b36a50fdf79b6e0.jpg)

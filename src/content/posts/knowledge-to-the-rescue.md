@@ -27,7 +27,7 @@ Tapping into sources of knowledge along the way can have a huge impact on the su
 
 Today in The Tree Club webinar we discussed how to do this with our suppliers and subcontractors, who oftentimes hold vast knowledge and experience from their other projects. Below is a sneak peek of the first slide - the recording will be uploaded soon- follow the link in the first comment to get it.
 
-![](/images/blog/knowledge-to-the-rescue/293c64_aa81419f1c944b1ba627026170804f23.jpg)
+![Slide: knowledge and risk during development, from discovery to commercial. Knowledge grows while risk shrinks but is never zero, tipping the risk–benefit balance](/images/blog/knowledge-to-the-rescue/293c64_aa81419f1c944b1ba627026170804f23.jpg)
 
 In a world dominated by outsourcing, the practice of knowledge management is becoming a must-have, especially in heavily knowledge-oriented industries such as drug development.
 
