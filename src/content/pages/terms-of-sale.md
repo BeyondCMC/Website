@@ -6,7 +6,7 @@ Version date: 8 December 2026. These terms apply when you buy a course on beyond
 
 ## 1. Who sells
 
-Beyond CMC, Raz Eliav, Copenhagen, Denmark. CVR 5555555. [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com)
+Beyond CMC, Raz Eliav, Copenhagen, Denmark. CVR 45271943. [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com)
 
 ## 2. What you buy
 

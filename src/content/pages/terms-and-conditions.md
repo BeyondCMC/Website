@@ -8,7 +8,7 @@ Last updated: 9 December 2026
 
 ### Who we are
 
-Beyond CMC (Raz Eliav), Copenhagen, Denmark. CVR 5555555. [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com). Beyond CMC is the data controller for the personal data described here.
+Beyond CMC (Raz Eliav), Copenhagen, Denmark. CVR 45271943. [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com). Beyond CMC is the data controller for the personal data described here.
 
 ### What we collect and why
 

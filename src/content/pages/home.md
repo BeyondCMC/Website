@@ -78,8 +78,8 @@ latest:
 
 footer:
   tagline: "Drug Development Knowledge and Know-how at your fingertips..."
-  # Company details (Danish law asks for these on a site that sells). CVR is a placeholder: replace 5555555.
-  company: "Beyond CMC · Raz Eliav · Copenhagen, Denmark · CVR 5555555 · Office@BeyondCMC.com"
+  # Company details (Danish law asks for these on a site that sells). CVR is a placeholder: replace 45271943.
+  company: "Beyond CMC · Raz Eliav · Copenhagen, Denmark · CVR 45271943 · Office@BeyondCMC.com"
   links:
     - text: "Services"
       link: "/services"

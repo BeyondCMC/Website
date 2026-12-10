@@ -18,7 +18,7 @@ description: "Contact us"
 
 Beyond CMC (Raz Eliav)  
 Copenhagen, Denmark  
-CVR 5555555  
+CVR 45271943  
 [Office@BeyondCMC.com](mailto:Office@BeyondCMC.com)
 
 <!-- The Kit contact form goes here once it exists. Until then, visitors use the e-mail link above. -->
