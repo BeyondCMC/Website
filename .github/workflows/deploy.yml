@@ -25,10 +25,8 @@ jobs:
       - run: npm install
       - run: npm run build
         env:
-          # Preview address while beyondcmc.com still points at Wix.
-          # Remove these two lines when switching the domain over.
-          BASE_PATH: /Website
-          SITE_URL: https://beyondcmc.github.io
+          # Live at www.beyondcmc.com since 11 Dec 2026.
+          SITE_URL: https://www.beyondcmc.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
