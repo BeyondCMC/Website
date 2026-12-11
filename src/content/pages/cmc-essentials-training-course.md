@@ -85,7 +85,7 @@ audience:
       name: "The Journey of Drug Development crash course"
       text: "New to Pharma? Start with the big picture."
       link: "/#start"
-    - step: "Step 2 · ~2 hours"
+    - step: "Step 2 · ~1 hour"
       name: "CMC in a Nutshell"
       text: "Work next to CMC? The shorter overview may be enough."
       link: "/mini-course"

@@ -5,19 +5,18 @@
 # The old page text is kept in the folder "Mini Course Old" at the top of the repository.
 
 title: "CMC in a Nutshell: mini course"
-description: "CMC in a Nutshell, a two-hour on-demand mini course by Beyond CMC: a high-level orientation to CMC (Chemistry, Manufacturing and Controls) and Module 3 of the CTD. No prior knowledge needed."
+description: "CMC in a Nutshell, a one-hour on-demand mini course by Beyond CMC: a high-level orientation to CMC (Chemistry, Manufacturing and Controls) and Module 3 of the CTD. No prior knowledge needed."
 
 buy_link: "https://subscribe.beyondcmc.com/products/cmc-essentials-module2"
-free_link: "/#start"
+free_link: "#free"
 essentials_link: "/cmc-essentials-training-course"
 
 hero:
   eyebrow: "Mini course · Module 2 of the CMC Essentials Training Course"
   headline: "CMC in a Nutshell"
   subline: "a.k.a. CTD Module 3"
-  text: "Get a high-level orientation to CMC. In this mini course, we map out the full picture: the rules, the product, how it is made and how its quality is assured. In about two hours."
+  text: "Get a high-level orientation to CMC. In this mini course, we map out the full picture: the rules, the product, how it is made and how its quality is assured. In about an hour."
   button: "Buy · $150"
-  button_free: "Start with the free crash course"
   small_print: "On-demand, start any day · no prior knowledge needed"
   inside_title: "Inside the mini course"
   inside:
@@ -26,7 +25,7 @@ hero:
     - "Manufacturing Ops, Development and GMP"
     - "Quality: Controls, Assurance and Design (or… QC, QA and QbD)"
   facts:
-    - big: "~2 hours"
+    - big: "~1 hour"
       small: "Video lessons, on-demand"
     - big: "1 month"
       small: "Tree Club: live Q&A"
@@ -70,10 +69,10 @@ audience:
     - step: "Step 1 · free"
       name: "The Journey of Drug Development crash course"
       text: "New to Pharma? Start with the big picture."
-      link: "/#start"
+      link: "#free"
     - step: "Step 2 · you are here"
       name: "CMC in a Nutshell"
-      text: "The whole field on one map, in about two hours."
+      text: "The whole field on one map, in about an hour."
       here: true
     - step: "Step 3 · ~15 hours"
       name: "CMC Essentials Training Course"
@@ -87,7 +86,11 @@ curriculum:
     - number: "01"
       name: "The Journey of Drug Development"
       free: true
-      text: "Also available for free, as the crash course."
+      text: "Also available on its own, for free."
+      free_box:
+        title: "Want to take just Module 1, for free?"
+        text: "Leave your email and get The Journey of Drug Development: four short lessons, one a day."
+        button: "Free"
       video: "https://player.vimeo.com/video/837015843?h=5a98336a2d&dnt=1"
       video_title: "Welcome to the crash course"
       topics:
@@ -113,12 +116,11 @@ instructor:
   link: "/about"
 
 pricing:
-  heading: "One price, everything included"
   label: "Self-paced · on-demand"
   price: "$150"
   currency: "USD"
   includes:
-    - "~2 hours of video lessons, available on-demand"
+    - "~1 hour of video lessons, available on-demand"
     - "1-month access to the Tree Club: our live Q&A sessions on Zoom"
     - "Module 1, The Journey of Drug Development, included"
   button: "Buy now"
@@ -132,15 +134,15 @@ faq:
     - q: "Do I need any background?"
       a: "No. The course assumes no prior knowledge in Drug Development or CMC."
     - q: "How long does it take?"
-      a: "About two hours of video, on-demand. Watch it in one evening, or spread it over a week."
+      a: "About an hour of video, on-demand. Watch it in one sitting, or spread it over a week."
     - q: "How is it different from the CMC Essentials Training Course?"
       a: "The mini course is Module 2 of the CMC Essentials Training Course: the full map of CMC at a high level. The CMC Essentials Training Course goes through every part of that map in depth, in ten modules and about 15 hours."
     - q: "Can I try something first?"
-      a: "Yes. Module 1 is free as the [crash course](/#start)."
+      a: "Yes. Module 1 is free on its own: [leave your email under Module 1](#free)."
 
 closing:
   heading: "Ready for CMC in a nutshell?"
-  text: "Or start with the free crash course, and decide later."
+  text: "Or take Module 1 for free first, and decide later."
   button: "Buy now"
-  button_free: "Start the free crash course"
+  button_free: "Take Module 1 for free"
 ---

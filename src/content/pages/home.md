@@ -40,7 +40,7 @@ ladder:
       link: "#start"
     - label: "Step 2 · Module 2"
       title: "CMC in a Nutshell"
-      details: "~2 hours · $150 · 1 month of Tree Club"
+      details: "~1 hour · $150 · 1 month of Tree Club"
       text: "The whole field on one map. For managers, business development, medical and data people who work next to CMC."
       button: "See Module 2"
       link: "/mini-course"

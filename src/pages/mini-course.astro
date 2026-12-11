@@ -4,6 +4,7 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url, inline } from '../lib/site';
+import SignupForm from '../components/SignupForm.astro';
 
 const c = (await getEntry('pages', 'mini-course'))!.data as any;
 const strip = (t = '') => t.replace(/\[(.+?)\]\((.+?)\)/g, '$1').replace(/\*\*?/g, '');
@@ -19,7 +20,7 @@ const schema = [
     instructor: { '@type': 'Person', name: 'Raz Eliav' },
     syllabusSections: c.curriculum.modules.map((m: any) => ({ '@type': 'Syllabus', name: m.name, description: m.topics.join('; ') })),
     offers: { '@type': 'Offer', category: 'Paid', price: '150', priceCurrency: 'USD', url: c.buy_link },
-    hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT2H' }],
+    hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT1H' }],
   },
   {
     '@context': 'https://schema.org',
@@ -42,8 +43,7 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
           <p class="subline">{c.hero.subline}</p>
           <p class="lead" set:html={inline(c.hero.text)} />
           <div class="buttons">
-            <a class="btn glow" href="#pricing">{c.hero.button}</a>
-            <a class="btn-line" href={url(c.free_link)}>{c.hero.button_free}</a>
+            <a class="btn btn-orange glow" href="#pricing">{c.hero.button}</a>
           </div>
           <p class="quiet small">{c.hero.small_print}</p>
         </div>
@@ -104,11 +104,18 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
           <div class="module open">
             <div class="module-head">
               <span class="num">{m.number}</span>
-              <span class="name">{m.name}{m.free && <a class="free-tag" href={url(c.free_link)}>Free</a>}</span>
+              <span class="name">{m.name}{m.free && <a class="free-tag" href="#free">Free</a>}</span>
             </div>
             {m.text && <p class="module-text" set:html={inline(m.text)} />}
             {m.video && <div class="video-embed module-video"><iframe src={m.video} title={m.video_title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
             <ul class="topics">{m.topics.map((t: string) => <li set:html={inline(t)} />)}</ul>
+            {m.free_box && (
+              <div id="free" class="free-box">
+                <p class="free-title">{m.free_box.title}</p>
+                <p class="soft small">{m.free_box.text}</p>
+                <SignupForm button={m.free_box.button} maxWidth="520px" source="website-mini-course" />
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -129,14 +136,14 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
 
     <section id="pricing" class="wrap narrow block">
       <span id="enrollnow" aria-hidden="true"></span>
-      <h2 class="display center">{c.pricing.heading}</h2>
+      {c.pricing.heading && <h2 class="display center">{c.pricing.heading}</h2>}
       <div class="card plan main single">
         <p class="eyebrow">{c.pricing.label}</p>
         <p class="price">{c.pricing.price} <span>{c.pricing.currency}</span></p>
         <ul class="tick-list">
           {c.pricing.includes.map((x: string) => <li><Fragment set:html={tick} /><span set:html={inline(x)} /></li>)}
         </ul>
-        <a class="btn center-btn" href={c.buy_link}>{c.pricing.button}</a>
+        <a class="btn btn-orange center-btn" href={c.buy_link}>{c.pricing.button}</a>
         <p class="quiet small center">{c.pricing.small_print}</p>
             {c.pricing.terms && <p class="quiet small center" set:html={inline(c.pricing.terms)} />}
       </div>
@@ -161,8 +168,8 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
           <p class="soft">{c.closing.text}</p>
         </div>
         <div class="buttons">
-          <a class="btn" href="#pricing">{c.closing.button}</a>
-          <a class="btn-line" href={url(c.free_link)}>{c.closing.button_free}</a>
+          <a class="btn btn-orange" href="#pricing">{c.closing.button}</a>
+          <a class="btn-line" href="#free">{c.closing.button_free}</a>
         </div>
       </div>
     </section>
@@ -287,6 +294,9 @@ const tick = `<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"
   .topics { margin: 8px 0 0; padding: 0 22px 0 90px; display: grid; gap: 6px; font-size: 15px; line-height: 1.55; color: #c2ced2; }
   a.free-tag { text-decoration: none; }
   .more { margin: 14px 0 0; }
+  .free-box { margin: 16px 22px 4px 72px; padding: 20px 22px; border: 1px solid rgba(253,181,43,.45); border-radius: 14px; background: rgba(253,181,43,.05); display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 90px; }
+  .free-title { margin: 0; font-weight: 600; color: #fff; font-size: 17px; }
+  @media (max-width: 640px) { .free-box { margin: 16px 16px 4px; } }
   .module-video { margin: 12px 22px 4px 72px; }
   @media (max-width: 640px) { .module-video { margin: 12px 16px 4px; } .topics { padding-left: 40px; } .module-text { padding-left: 22px !important; } }
   .plan.single { max-width: 560px; margin: 10px auto 0; width: 100%; box-sizing: border-box; }
