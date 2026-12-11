@@ -10,7 +10,7 @@ seo_description: "Speak the language of drug development and CMC. Start with the
 
 hero:
   headline: "Speak the language of drug development and CMC"
-  intro: "Start with **The Journey of Drug Development**: from Bench to Bedside, and [the CMC Rabbit hole](/rabbit-hole). One short lesson a day. No prior knowledge assumed."
+  intro: "Start with **The Journey of Drug Development**: from Bench to Bedside. One short lesson a day. No prior knowledge assumed."
   email_label: "Your email"
   email_placeholder: "you@company.com"
   button: "Start the free course"
@@ -65,6 +65,12 @@ leaflets:
   text: "Short reflections on pharmaceutical development, CMC and beyond. 70 so far, free by email."
   button: "Read the Leaflets"
   link: "/blog"
+
+rabbit_hole:
+  title: "The CMC Rabbit Hole"
+  text: "AI-generated questions and answers from the CMC Essentials Training Course, with its key topics and quotes. Free, and growing with every session."
+  button: "Enter the Rabbit Hole"
+  link: "/rabbit-hole"
 
 tree_club:
   title: "The Tree Club"

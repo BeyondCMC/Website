@@ -96,7 +96,7 @@ const schema = [
   </section>
 
   <section id="treeclub" class="wrap section-tight grid2">
-    {[t.leaflets, t.tree_club].map((c: any) => (
+    {[t.leaflets, t.rabbit_hole, t.tree_club].filter(Boolean).map((c: any) => (
       <div class="card" style="padding:34px;display:flex;flex-direction:column;gap:12px">
         <h2 class="display" style="margin:0;font-size:28px">{c.title}</h2>
         <p style="margin:0;color:var(--ink-soft)">{c.text}</p>
