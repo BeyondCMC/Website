@@ -1,6 +1,7 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import RabbitHoleCanvas from '../components/RabbitHoleCanvas.astro';
 import Header from '../components/Header.astro';
 import SignupForm from '../components/SignupForm.astro';
 import PostCard from '../components/PostCard.astro';
@@ -97,9 +98,11 @@ const schema = [
 
   <section id="treeclub" class="wrap section-tight grid2">
     {[t.leaflets, t.rabbit_hole, t.tree_club].filter(Boolean).map((c: any) => (
-      <div class="card" style="padding:34px;display:flex;flex-direction:column;gap:12px">
+      <div class:list={['card', { 'rh-card': c === t.rabbit_hole }]} style="padding:34px;display:flex;flex-direction:column;gap:12px">
+        {c === t.rabbit_hole && <RabbitHoleCanvas />}
         <h2 class="display" style="margin:0;font-size:28px">{c.title}</h2>
         <p style="margin:0;color:var(--ink-soft)">{c.text}</p>
+        {c.wink && <p class="rh-wink">{c.wink}</p>}
         {c.link && <a class="link-arrow" href={url(c.link)} style="margin-top:6px">{c.button} →</a>}
       </div>
     ))}
@@ -143,6 +146,9 @@ const schema = [
   .step-hot { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1.5px solid var(--teal); border-radius: var(--radius); }
   .step-card h3 { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.3; color: #fff; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .rh-card { position: relative; overflow: hidden; }
+  .rh-card > :not(.rh-img):not(.rh-canvas):not(.rh-shade) { position: relative; z-index: 1; }
+  .rh-wink { margin: 0; font-size: 13px; line-height: 1.55; font-style: italic; color: var(--ink-quiet); }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
   .quote { margin: 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
   .quote span { font-family: var(--display); font-size: 44px; line-height: .6; color: var(--teal); }

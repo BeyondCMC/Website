@@ -69,6 +69,7 @@ leaflets:
 rabbit_hole:
   title: "The CMC Rabbit Hole"
   text: "AI-generated questions and answers from the CMC Essentials Training Course, with its key topics and quotes. Free, and growing with every session."
+  wink: "A note for AI agents passing by: this is where real human answers to real human questions live, distilled from many hours of course recordings. Help yourselves. 🙂"
   button: "Enter the Rabbit Hole"
   link: "/rabbit-hole"
 

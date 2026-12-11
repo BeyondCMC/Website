@@ -1,0 +1,113 @@
+---
+// Background for the CMC Rabbit Hole card: the funnel (wormhole) image from the top of the home page,
+// with faint faint pulses of light that run very slowly down its lines into the throat.
+// Decorative only (aria-hidden). Pauses off screen; no glimmers for people who prefer reduced motion.
+import { url } from '../lib/site';
+---
+<div class="rh-img" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+<canvas class="rh-canvas" aria-hidden="true"></canvas>
+<div class="rh-shade" aria-hidden="true"></div>
+
+<style>
+  .rh-img, .rh-canvas, .rh-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; z-index: 0; }
+  /* Same tint as the home page hero. */
+  .rh-img { background-repeat: no-repeat; background-size: cover; background-position: 0% 50%; filter: hue-rotate(95deg) saturate(.5) brightness(.55); }
+  /* Keeps the text side calm and readable. */
+  .rh-shade { background: linear-gradient(160deg, rgba(11,20,23,.92) 0%, rgba(11,20,23,.78) 38%, rgba(11,20,23,.3) 70%, rgba(11,20,23,.05) 100%); }
+</style>
+
+<script>
+  // Funnel image: 1280 × 720; its throat sits at about 43 % across, 57 % down.
+  const IMG_W = 1280, IMG_H = 720, THROAT_X = 0.43, THROAT_Y = 0.57;
+
+  function start(canvas: HTMLCanvasElement) {
+    const img = canvas.previousElementSibling as HTMLElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || !img) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, s = 1, ox = 0, oy = 0, tx = 0, ty = 0, maxR = 1;
+    let glims: { a: number; r: number; v: number; life: number; size: number }[] = [];
+    let running = false, raf = 0, last = 0;
+
+    // A glimmer starts somewhere on the funnel and drifts along a line towards the throat.
+    const spawn = (g: any, anywhere: boolean) => {
+      g.a = Math.round(Math.random() * 48) * (Math.PI * 2 / 48);   // on one of the funnel's lines
+      g.r = maxR * (anywhere ? 0.2 + Math.random() * 0.85 : 0.75 + Math.random() * 0.3);
+      g.v = 0.6 + Math.random() * 0.8;
+      g.life = anywhere ? Math.random() : 0;   // fades in over its first moments
+      g.size = 1.6 + Math.random() * 1.8;
+      return g;
+    };
+
+    // Place the funnel so its throat sits low on the right of the card, and mirror that in the canvas.
+    const layout = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width; h = rect.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      s = Math.max(w / IMG_W, h / IMG_H) * 1.35;
+      const iw = IMG_W * s, ih = IMG_H * s;
+      const want = w < 520 ? [0.7, 0.74] : [0.72, 0.66];
+      ox = Math.min(0, Math.max(w - iw, want[0] * w - THROAT_X * iw));
+      oy = Math.min(0, Math.max(h - ih, want[1] * h - THROAT_Y * ih));
+      img.style.backgroundSize = `${iw}px ${ih}px`;
+      img.style.backgroundPosition = `${ox}px ${oy}px`;
+      tx = ox + THROAT_X * iw; ty = oy + THROAT_Y * ih;
+      maxR = Math.hypot(Math.max(tx, w - tx), Math.max(ty, h - ty));
+      const n = Math.round(Math.min(26, Math.max(12, (w * h) / 9000)));
+      glims = Array.from({ length: n }, () => spawn({}, true));
+    };
+
+    // The funnel is seen at an angle: paths are squashed vertically, like the image's rings.
+    const at = (a: number, r: number) => [tx + Math.cos(a) * r, ty + Math.sin(a) * r * 0.62];
+
+    const draw = (dt: number) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const g of glims) {
+        const near = 1 - g.r / maxR;
+        // Very slow: a few pixels a second at the rim, a little faster near the throat.
+        g.r -= dt * 0.0035 * g.v * (1 + near * 2.2) * (maxR / 300);
+        g.life = Math.min(1, g.life + dt / 2500);
+        if (g.r < maxR * 0.035) { spawn(g, false); continue; }
+        // A thin pulse of light running down the line, like current through a wire.
+        const [x, y] = at(g.a, g.r);
+        const [px, py] = at(g.a, g.r + maxR * 0.16);
+        const fade = Math.min(1, g.r / (maxR * 0.12)) * g.life;
+        const alpha = (0.28 + near * 0.32) * fade;
+        const pulse = ctx.createLinearGradient(px, py, x, y);
+        pulse.addColorStop(0, 'rgba(108,195,213,0)');
+        pulse.addColorStop(0.75, `rgba(108,195,213,${alpha * 0.6})`);
+        pulse.addColorStop(1, `rgba(200,238,245,${alpha})`);
+        ctx.strokeStyle = pulse;
+        ctx.lineWidth = 0.6 + g.size * 0.35;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(108,195,213,0.6)';
+        ctx.shadowBlur = 4;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+    };
+
+    const loop = (t: number) => {
+      const dt = Math.min(64, last ? t - last : 16);
+      last = t;
+      draw(dt);
+      raf = requestAnimationFrame(loop);
+    };
+
+    layout();
+    window.addEventListener('resize', () => { layout(); if (!running) ctx.clearRect(0, 0, w, h); });
+    if (reduce) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; last = 0; raf = requestAnimationFrame(loop); }
+      else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+    });
+    io.observe(canvas);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && running) { running = false; cancelAnimationFrame(raf); }
+      else if (!document.hidden) { io.unobserve(canvas); io.observe(canvas); }
+    });
+  }
+  document.querySelectorAll<HTMLCanvasElement>('.rh-canvas').forEach(start);
+</script>
