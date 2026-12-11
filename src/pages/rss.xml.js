@@ -10,6 +10,7 @@ export async function GET(context) {
     title: 'Beyond CMC · The [Daily] Leaflets',
     description: 'Reflections on Pharmaceutical Development, CMC and Beyond, by Raz Eliav.',
     site: context.site,
+    trailingSlash: false,
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,
