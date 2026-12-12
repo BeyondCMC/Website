@@ -1,12 +1,13 @@
 ---
 // Background for the CMC Rabbit Hole card: the funnel (wormhole) image from the top of the home page.
 // Pulses of light run down the funnel's own inward grid lines into the throat, like current in a wire.
-// Each pulse traces its grid line on the image, then draws one continuous glowing line along it,
-// brightest near the rim and fading gradually towards the throat.
+// The lines were traced once from the image (tools/trace_meridians.py → src/data/rabbit-hole-lines.json),
+// so every pulse follows one real grid line from start to end. Pulses take turns coming in from
+// the bottom right, bottom left, top left and top right, and fade gradually towards the throat.
 // Decorative only (aria-hidden). Pauses off screen; no pulses for people who prefer reduced motion.
 import { url } from '../lib/site';
 ---
-<div class="rh-img" aria-hidden="true" data-src={url('images/wormhole.jpg')} style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
+<div class="rh-img" aria-hidden="true" style={`background-image:url(${url('images/wormhole.jpg')})`}></div>
 <div class="rh-shade" aria-hidden="true"></div>
 <canvas class="rh-canvas" aria-hidden="true"></canvas>
 
@@ -19,115 +20,49 @@ import { url } from '../lib/site';
 </style>
 
 <script>
+  import LINES from '../data/rabbit-hole-lines.json';
+
   // Funnel image: 1280 × 720; its throat sits at about 43 % across, 57 % down.
   const IMG_W = 1280, IMG_H = 720, THROAT_X = 0.43, THROAT_Y = 0.57;
   const PULSES = 20;         // how many run at the same time
-  const TRIP_SECONDS = 11;   // time for one pulse to travel from the rim into the throat
-  const TAIL = 0.45;         // length of the glowing tail, as a share of the whole path
+  const SPEED = 27;          // average speed, in CSS pixels per second
+  const TAIL = 0.45;         // length of the glowing tail, as a share of the visible line
 
-  type Pulse = { pts: Float32Array; n: number; t: number; v: number };
+  type Line = { pts: Float32Array; n: number; len: number };
+  type Pulse = { line: Line | null; t: number; v: number; dur: number };
 
   function start(canvas: HTMLCanvasElement) {
     const holder = canvas.parentElement?.querySelector('.rh-img') as HTMLElement;
     const ctx = canvas.getContext('2d');
     if (!ctx || !holder) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const source = new Image();
-    const work = document.createElement('canvas');
-    const wctx = work.getContext('2d', { willReadFrequently: true });
-    if (!wctx) return;
 
-    let w = 0, h = 0, dpr = 1, W = 0, H = 0, tx = 0, ty = 0, maxR = 1, ready = false;
-    let lines = new Float32Array(0);   // how strongly each pixel belongs to an inward grid line (0–255)
+    let w = 0, h = 0, dpr = 1, W = 0, H = 0;
+    let sides: Line[][] = [[], [], [], []];   // bottom right, bottom left, top left, top right
     let pulses: Pulse[] = [];
+    let nextSide = Math.floor(Math.random() * 4);
     let running = false, raf = 0, last = 0;
 
-    const val = (x: number, y: number) => {
-      const xi = Math.round(x), yi = Math.round(y);
-      return xi < 0 || yi < 0 || xi >= W || yi >= H ? 0 : lines[yi * W + xi];
-    };
-
-    // Follow one inward grid line from the edge of the card down to the throat, in device pixels.
-    const trace = (): Float32Array => {
-      const cx = tx * dpr, cy = ty * dpr;
-      for (let attempt = 0; attempt < 30; attempt++) {
-        const a = Math.PI * (0.92 + Math.random() * 1.0);   // from the left round to the top: the visible part
-        let r = 0;
-        while (r < maxR * 1.5) {
-          const x = tx + Math.cos(a) * (r + 3), y = ty + Math.sin(a) * (r + 3) * 0.62;
-          if (x < 2 || x > w - 2 || y < 2 || y > h - 2) break;
-          r += 3;
-        }
-        let x = (tx + Math.cos(a) * r) * dpr, y = (ty + Math.sin(a) * r * 0.62) * dpr;
-        // Snap the start onto the nearest line.
-        let dx = cx - x, dy = cy - y, len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len, uy = dy / len;
-        let best = 0, bx = x, by = y;
-        for (let o = -8 * dpr; o <= 8 * dpr; o += 0.5) {
-          const v = val(x - uy * o, y + ux * o);
-          if (v > best) { best = v; bx = x - uy * o; by = y + ux * o; }
-        }
-        if (best < 60) continue;
-        x = bx; y = by;
-        const out: number[] = [x, y];
-        const stepLen = 1.5 * dpr, stop = maxR * 0.12 * dpr;
-        // Count separate lines crossing a short sideways cut: where the funnel lines bunch up, stop.
-        const crowded = (x0: number, y0: number, hx: number, hy: number) => {
-          let peaks = 0, on = false;
-          for (let o = -5 * dpr; o <= 5 * dpr; o += 0.5) {
-            const v = val(x0 - hy * o, y0 + hx * o);
-            if (v > 70 && !on) { peaks++; on = true; } else if (v < 35) on = false;
-          }
-          return peaks >= 3;
-        };
-        for (let i = 0; i < 4000; i++) {
-          dx = cx - x; dy = cy - y; len = Math.hypot(dx, dy);
-          if (Math.hypot(dx, dy / 0.62) < stop) break;   // the glow ends before the lines bunch up at the throat
-          const tx2 = dx / len, ty2 = dy / len;
-          // Heading: the way the line has been going over the last stretch, with only a faint pull inwards.
-          const n = out.length, back = Math.min(n - 2, 24);
-          let px = tx2, py = ty2;
-          if (back >= 6) {
-            const qx = x - out[n - 2 - back], qy = y - out[n - 1 - back], ql = Math.hypot(qx, qy) || 1;
-            px = qx / ql * 0.92 + tx2 * 0.08; py = qy / ql * 0.92 + ty2 * 0.08;
-            const pl = Math.hypot(px, py) || 1; px /= pl; py /= pl;
-          }
-          if (i > 20 && (crowded(x, y, px, py) || px * tx2 + py * ty2 < 0.6)) break;   // bunching up, or turning away from the throat
-          const nx = x + px * stepLen, ny = y + py * stepLen;
-          // Stay centred on this line: look only a little to either side, and prefer the spot straight ahead.
-          let bs = -1e9, bo = 0, bv = 0;
-          for (let o = -1.5 * dpr; o <= 1.5 * dpr; o += 0.25) {
-            const v = val(nx - py * o, ny + px * o), s = v - 30 * Math.abs(o) / dpr;
-            if (s > bs) { bs = s; bo = o; bv = v; }
-          }
-          if (bv > 40) { x = nx - py * bo * 0.35; y = ny + px * bo * 0.35; } else { x = nx; y = ny; }
-          out.push(x, y);
-        }
-        // Cut the path at the first sudden bend, so a glow never swaps onto another line.
-        let end = out.length;
-        for (let k = 16; k + 8 <= out.length; k += 4) {
-          const a1 = Math.atan2(out[k + 1] - out[k - 15], out[k] - out[k - 16]);
-          const a2 = Math.atan2(out[k + 7] - out[k + 1], out[k + 6] - out[k]);
-          let d = Math.abs(a2 - a1); if (d > Math.PI) d = 2 * Math.PI - d;
-          if (d > 0.3) { end = k; break; }
-        }
-        if (end > 120) return new Float32Array(out.slice(0, end));
-      }
-      return new Float32Array(0);
-    };
-
     const newPulse = (phase: number): Pulse => {
-      const pts = trace();
-      return { pts, n: pts.length / 2, t: phase * 0.9, v: 0.85 + Math.random() * 0.3 };
+      for (let tries = 0; tries < 4; tries++) {
+        const list = sides[nextSide];
+        nextSide = (nextSide + 1) % 4;      // take turns round the funnel
+        if (!list.length) continue;
+        const line = list[Math.floor(Math.random() * list.length)];
+        const v = 0.85 + Math.random() * 0.3;
+        return { line, t: phase * 0.9, v, dur: Math.max(4, line.len / dpr / SPEED) };
+      }
+      return { line: null, t: 0, v: 1, dur: 1 };
     };
 
-    // Place the funnel so its throat sits low on the right of the card, and map its inward lines.
+    // Place the funnel so its throat sits low on the right of the card, then map the traced lines onto it.
     const layout = () => {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width; h = rect.height;
       W = Math.round(w * dpr); H = Math.round(h * dpr);
-      canvas.width = W; canvas.height = H; work.width = W; work.height = H;
+      canvas.width = W; canvas.height = H;
+      if (!W || !H) return;
       const s = Math.max(w / IMG_W, h / IMG_H) * 1.35;
       const iw = IMG_W * s, ih = IMG_H * s;
       const want = w < 520 ? [0.7, 0.74] : [0.72, 0.66];
@@ -135,90 +70,65 @@ import { url } from '../lib/site';
       const oy = Math.min(0, Math.max(h - ih, want[1] * h - THROAT_Y * ih));
       holder.style.backgroundSize = `${iw}px ${ih}px`;
       holder.style.backgroundPosition = `${ox}px ${oy}px`;
-      tx = ox + THROAT_X * iw; ty = oy + THROAT_Y * ih;
-      maxR = Math.hypot(Math.max(tx, w - tx), Math.max(ty, h - ty));
-      ready = false;
-      if (!source.complete || !source.naturalWidth || !W || !H) return;
 
-      wctx.setTransform(1, 0, 0, 1, 0, 0);
-      wctx.clearRect(0, 0, W, H);
-      wctx.drawImage(source, ox * dpr, oy * dpr, iw * dpr, ih * dpr);
-      const d = wctx.getImageData(0, 0, W, H).data;
-      // A blurred copy: subtracting it keeps the thin lines and drops the broad glow in the throat.
-      const small = document.createElement('canvas');
-      small.width = Math.max(1, Math.round(W / 10)); small.height = Math.max(1, Math.round(H / 10));
-      const sctx = small.getContext('2d');
-      if (!sctx) return;
-      sctx.drawImage(work, 0, 0, small.width, small.height);
-      wctx.clearRect(0, 0, W, H);
-      wctx.drawImage(small, 0, 0, W, H);
-      const blur = wctx.getImageData(0, 0, W, H).data;
-      const N = W * H, L = new Float32Array(N);
-      for (let i = 0; i < N; i++) L[i] = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
-      // Local line direction (structure tensor): keep only the lines that run in towards the throat.
-      const jxx = new Float32Array(N), jyy = new Float32Array(N), jxy = new Float32Array(N);
-      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-        const i = y * W + x;
-        const gx = L[i - W + 1] + 2 * L[i + 1] + L[i + W + 1] - L[i - W - 1] - 2 * L[i - 1] - L[i + W - 1];
-        const gy = L[i + W - 1] + 2 * L[i + W] + L[i + W + 1] - L[i - W - 1] - 2 * L[i - W] - L[i - W + 1];
-        jxx[i] = gx * gx; jyy[i] = gy * gy; jxy[i] = gx * gy;
-      }
-      const box = (src: Float32Array, rad: number) => {
-        const tmp = new Float32Array(N), out = new Float32Array(N);
-        for (let y = 0; y < H; y++) { let acc = 0; const o = y * W;
-          for (let x = -rad; x < W; x++) { if (x + rad < W) acc += src[o + x + rad]; if (x - rad - 1 >= 0) acc -= src[o + x - rad - 1]; if (x >= 0) tmp[o + x] = acc; } }
-        for (let x = 0; x < W; x++) { let acc = 0;
-          for (let y = -rad; y < H; y++) { if (y + rad < H) acc += tmp[(y + rad) * W + x]; if (y - rad - 1 >= 0) acc -= tmp[(y - rad - 1) * W + x]; if (y >= 0) out[y * W + x] = acc; } }
-        return out;
-      };
-      const rad = Math.max(2, Math.round(3 * dpr));
-      const sxx = box(jxx, rad), syy = box(jyy, rad), sxy = box(jxy, rad);
-      const step = (e0: number, e1: number, v: number) => { const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-      const cx = tx * dpr, cy = ty * dpr;
-      lines = new Float32Array(N);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const i = y * W + x, k = i * 4;
-        const bl = Math.max(blur[k], blur[k + 1], blur[k + 2]);
-        let a = Math.max(0, Math.min(255, (L[i] - bl - 18) * 3.2));
-        if (a > 0) {
-          const xx = sxx[i], yy = syy[i], xy = sxy[i];
-          const theta = 0.5 * Math.atan2(2 * xy, xx - yy);
-          const coh = Math.sqrt((xx - yy) ** 2 + 4 * xy * xy) / (xx + yy + 1e-6);
-          const phi = Math.atan2(y - cy, x - cx);
-          a *= step(0.8, 0.96, Math.abs(Math.sin(theta - phi))) * step(0.45, 0.75, coh);
+      const k = s * dpr, step = 1.5 * dpr, margin = 2 * dpr;
+      const inside = (x: number, y: number) => x > -margin && y > -margin && x < W + margin && y < H + margin;
+      const cx = (ox + THROAT_X * iw) * dpr, cy = (oy + THROAT_Y * ih) * dpr;
+      sides = [[], [], [], []];
+      for (const raw of LINES as number[][]) {
+        // Even steps along the line, in device pixels; keep only the part that is on the card.
+        const out: number[] = [];
+        let started = false;
+        for (let i = 1; i + 3 < raw.length; i += 2) {
+          const x0 = ox * dpr + raw[i] * k, y0 = oy * dpr + raw[i + 1] * k;
+          const x1 = ox * dpr + raw[i + 2] * k, y1 = oy * dpr + raw[i + 3] * k;
+          const seg = Math.hypot(x1 - x0, y1 - y0), m = Math.max(1, Math.ceil(seg / step));
+          let left = false;
+          for (let j = 0; j < m; j++) {
+            const x = x0 + (x1 - x0) * j / m, y = y0 + (y1 - y0) * j / m;
+            if (inside(x, y)) { started = true; out.push(x, y); }
+            else if (started) { left = true; break; }
+          }
+          if (left) break;
         }
-        lines[i] = a;
+        const n = out.length / 2;
+        if (n < 2) continue;
+        const len = (n - 1) * step;
+        if (len < 60 * dpr) continue;
+        // Which side of the throat it comes in from.
+        const right = out[0] >= cx, below = out[1] >= cy;
+        const side = below ? (right ? 0 : 1) : (right ? 3 : 2);
+        sides[side].push({ pts: new Float32Array(out), n, len });
       }
       pulses = Array.from({ length: PULSES }, (_, i) => newPulse(i / PULSES));
-      ready = true;
     };
 
     const draw = (dt: number) => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      if (!ready) return;
       ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
       for (let k = 0; k < pulses.length; k++) {
         const p = pulses[k];
-        p.t += (dt / (TRIP_SECONDS * 1000)) * p.v * (0.75 + p.t * 0.9);
-        if (p.t >= 1 || p.n < 2) { pulses[k] = newPulse(0); continue; }
-        const head = Math.floor(p.t * (p.n - 1));
-        const tailN = Math.max(4, Math.floor(p.n * TAIL));
+        p.t += (dt / (p.dur * 1000)) * p.v * (0.75 + p.t * 0.9);
+        if (p.t >= 1 || !p.line) { pulses[k] = newPulse(0); continue; }
+        const L = p.line, pts = L.pts;
+        const head = Math.floor(p.t * (L.n - 1));
+        const tailN = Math.max(4, Math.floor(L.n * TAIL), Math.floor(70 / 1.5));   // at least ~70 px, also on short lines
         const from = Math.max(0, head - tailN);
-        // Fades in at the rim, then dims gradually on its way down into the throat.
+        // Fades in at the edge, then dims gradually on its way down into the throat.
         const strength = Math.min(1, p.t / 0.06) * Math.pow(1 - p.t, 0.6);
         const CHUNKS = 28;
         const per = Math.max(1, Math.ceil((head - from) / CHUNKS));
         for (let c = from; c < head; c += per) {
           const end = Math.min(head, c + per);
           const along = (end - from) / Math.max(1, head - from);     // 0 at the tail end, 1 at the head
-          const mx = p.pts[end * 2] / W, my = p.pts[end * 2 + 1] / H;
+          const mx = pts[end * 2] / W, my = pts[end * 2 + 1] / H;
           const calm = 0.55 + 0.45 * Math.min(1, (mx + my) / 1.1);   // softer behind the text
           const alpha = strength * Math.pow(along, 0.9) * calm;
           if (alpha < 0.01) continue;
           ctx.beginPath();
-          ctx.moveTo(p.pts[c * 2], p.pts[c * 2 + 1]);
-          for (let j = c + 1; j <= end; j++) ctx.lineTo(p.pts[j * 2], p.pts[j * 2 + 1]);
+          ctx.moveTo(pts[c * 2], pts[c * 2 + 1]);
+          for (let j = c + 1; j <= end; j++) ctx.lineTo(pts[j * 2], pts[j * 2 + 1]);
           ctx.strokeStyle = `rgba(108,195,213,${alpha * 0.4})`; ctx.lineWidth = 7 * dpr; ctx.stroke();   // soft glow
           ctx.strokeStyle = `rgba(215,245,252,${alpha})`;       ctx.lineWidth = 2.4 * dpr; ctx.stroke(); // bright core
         }
@@ -232,8 +142,6 @@ import { url } from '../lib/site';
       raf = requestAnimationFrame(loop);
     };
 
-    source.onload = layout;
-    source.src = holder.dataset.src || '';
     layout();
     window.addEventListener('resize', layout);
     if (reduce) return;
