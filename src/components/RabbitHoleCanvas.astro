@@ -21,7 +21,7 @@ import { url } from '../lib/site';
 <script>
   // Funnel image: 1280 × 720; its throat sits at about 43 % across, 57 % down.
   const IMG_W = 1280, IMG_H = 720, THROAT_X = 0.43, THROAT_Y = 0.57;
-  const PULSES = 5;          // how many run at the same time
+  const PULSES = 20;         // how many run at the same time
   const TRIP_SECONDS = 11;   // time for one pulse to travel from the rim into the throat
   const TAIL = 0.45;         // length of the glowing tail, as a share of the whole path
 
@@ -50,7 +50,7 @@ import { url } from '../lib/site';
     // Follow one inward grid line from the edge of the card down to the throat, in device pixels.
     const trace = (): Float32Array => {
       const cx = tx * dpr, cy = ty * dpr;
-      for (let attempt = 0; attempt < 12; attempt++) {
+      for (let attempt = 0; attempt < 30; attempt++) {
         const a = Math.PI * (0.92 + Math.random() * 1.0);   // from the left round to the top: the visible part
         let r = 0;
         while (r < maxR * 1.5) {
@@ -70,30 +70,48 @@ import { url } from '../lib/site';
         if (best < 60) continue;
         x = bx; y = by;
         const out: number[] = [x, y];
-        const stepLen = 1.5 * dpr, stop = maxR * 0.05 * dpr;
+        const stepLen = 1.5 * dpr, stop = maxR * 0.12 * dpr;
+        // Count separate lines crossing a short sideways cut: where the funnel lines bunch up, stop.
+        const crowded = (x0: number, y0: number, hx: number, hy: number) => {
+          let peaks = 0, on = false;
+          for (let o = -5 * dpr; o <= 5 * dpr; o += 0.5) {
+            const v = val(x0 - hy * o, y0 + hx * o);
+            if (v > 70 && !on) { peaks++; on = true; } else if (v < 35) on = false;
+          }
+          return peaks >= 3;
+        };
         for (let i = 0; i < 4000; i++) {
           dx = cx - x; dy = cy - y; len = Math.hypot(dx, dy);
-          if (len < stop) break;
+          if (Math.hypot(dx, dy / 0.62) < stop) break;   // the glow ends before the lines bunch up at the throat
           const tx2 = dx / len, ty2 = dy / len;
-          // Keep heading inwards, blended with the direction the line has been going.
-          const n = out.length;
+          // Heading: the way the line has been going over the last stretch, with only a faint pull inwards.
+          const n = out.length, back = Math.min(n - 2, 24);
           let px = tx2, py = ty2;
-          if (n >= 6) {
-            const qx = x - out[n - 6], qy = y - out[n - 5], ql = Math.hypot(qx, qy) || 1;
-            px = qx / ql * 0.75 + tx2 * 0.25; py = qy / ql * 0.75 + ty2 * 0.25;
+          if (back >= 6) {
+            const qx = x - out[n - 2 - back], qy = y - out[n - 1 - back], ql = Math.hypot(qx, qy) || 1;
+            px = qx / ql * 0.92 + tx2 * 0.08; py = qy / ql * 0.92 + ty2 * 0.08;
             const pl = Math.hypot(px, py) || 1; px /= pl; py /= pl;
           }
+          if (i > 20 && (crowded(x, y, px, py) || px * tx2 + py * ty2 < 0.6)) break;   // bunching up, or turning away from the throat
           const nx = x + px * stepLen, ny = y + py * stepLen;
-          // Look a little to either side and stay on the brightest part of the line; across a gap, go straight on.
-          let bv = 0, bo = 0;
-          for (let o = -2 * dpr; o <= 2 * dpr; o += 0.5) {
-            const v = val(nx - py * o, ny + px * o);
-            if (v > bv) { bv = v; bo = o; }
+          // Stay centred on this line: look only a little to either side, and prefer the spot straight ahead.
+          let bs = -1e9, bo = 0, bv = 0;
+          for (let o = -1.5 * dpr; o <= 1.5 * dpr; o += 0.25) {
+            const v = val(nx - py * o, ny + px * o), s = v - 30 * Math.abs(o) / dpr;
+            if (s > bs) { bs = s; bo = o; bv = v; }
           }
-          if (bv > 40) { x = nx - py * bo * 0.5; y = ny + px * bo * 0.5; } else { x = nx; y = ny; }
+          if (bv > 40) { x = nx - py * bo * 0.35; y = ny + px * bo * 0.35; } else { x = nx; y = ny; }
           out.push(x, y);
         }
-        if (out.length > 40) return new Float32Array(out);
+        // Cut the path at the first sudden bend, so a glow never swaps onto another line.
+        let end = out.length;
+        for (let k = 16; k + 8 <= out.length; k += 4) {
+          const a1 = Math.atan2(out[k + 1] - out[k - 15], out[k] - out[k - 16]);
+          const a2 = Math.atan2(out[k + 7] - out[k + 1], out[k + 6] - out[k]);
+          let d = Math.abs(a2 - a1); if (d > Math.PI) d = 2 * Math.PI - d;
+          if (d > 0.3) { end = k; break; }
+        }
+        if (end > 120) return new Float32Array(out.slice(0, end));
       }
       return new Float32Array(0);
     };
