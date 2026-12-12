@@ -90,11 +90,43 @@ import { url } from '../lib/site';
       mctx.drawImage(small, 0, 0, mask.width, mask.height);
       const blur = mctx.getImageData(0, 0, mask.width, mask.height).data;
       const d = data.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const lum = Math.max(d[i], d[i + 1], d[i + 2]);
-        const bl = Math.max(blur[i], blur[i + 1], blur[i + 2]);
-        const a = Math.max(0, Math.min(255, (lum - bl - 18) * 3.2));
-        d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = a;
+      const W = mask.width, H = mask.height, N = W * H;
+      const L = new Float32Array(N);
+      for (let i = 0; i < N; i++) L[i] = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+      // Local line direction (structure tensor): keeps only the lines that run in towards the throat,
+      // and drops the rings around the funnel and the crossings where both meet.
+      const jxx = new Float32Array(N), jyy = new Float32Array(N), jxy = new Float32Array(N);
+      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x;
+        const gx = L[i - W + 1] + 2 * L[i + 1] + L[i + W + 1] - L[i - W - 1] - 2 * L[i - 1] - L[i + W - 1];
+        const gy = L[i + W - 1] + 2 * L[i + W] + L[i + W + 1] - L[i - W - 1] - 2 * L[i - W] - L[i - W + 1];
+        jxx[i] = gx * gx; jyy[i] = gy * gy; jxy[i] = gx * gy;
+      }
+      const box = (src: Float32Array, rad: number) => {
+        const tmp = new Float32Array(N), out = new Float32Array(N);
+        for (let y = 0; y < H; y++) { let acc = 0; const o = y * W;
+          for (let x = -rad; x < W; x++) { if (x + rad < W) acc += src[o + x + rad]; if (x - rad - 1 >= 0) acc -= src[o + x - rad - 1]; if (x >= 0) tmp[o + x] = acc; } }
+        for (let x = 0; x < W; x++) { let acc = 0;
+          for (let y = -rad; y < H; y++) { if (y + rad < H) acc += tmp[(y + rad) * W + x]; if (y - rad - 1 >= 0) acc -= tmp[(y - rad - 1) * W + x]; if (y >= 0) out[y * W + x] = acc; } }
+        return out;
+      };
+      const rad = Math.max(2, Math.round(3 * dpr));
+      const sxx = box(jxx, rad), syy = box(jyy, rad), sxy = box(jxy, rad);
+      const step = (e0: number, e1: number, v: number) => { const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+      const cx = tx * dpr, cy = ty * dpr;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x, k = i * 4;
+        const bl = Math.max(blur[k], blur[k + 1], blur[k + 2]);
+        let a = Math.max(0, Math.min(255, (L[i] - bl - 18) * 3.2));
+        if (a > 0) {
+          const xx = sxx[i], yy = syy[i], xy = sxy[i];
+          const theta = 0.5 * Math.atan2(2 * xy, xx - yy);            // main direction of brightness change
+          const coh = Math.sqrt((xx - yy) ** 2 + 4 * xy * xy) / (xx + yy + 1e-6);
+          const phi = Math.atan2(y - cy, x - cx);                     // direction towards the throat
+          const across = Math.abs(Math.sin(theta - phi));             // 1 on lines running to the throat
+          a *= step(0.8, 0.96, across) * step(0.45, 0.75, coh);
+        }
+        d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = a;
       }
       mctx.putImageData(data, 0, 0);
       ready = true;
