@@ -114,6 +114,7 @@ import { url } from '../lib/site';
       const sxx = box(jxx, rad), syy = box(jyy, rad), sxy = box(jxy, rad);
       const step = (e0: number, e1: number, v: number) => { const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
       const cx = tx * dpr, cy = ty * dpr;
+      const A = new Float32Array(N);
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         const i = y * W + x, k = i * 4;
         const bl = Math.max(blur[k], blur[k + 1], blur[k + 2]);
@@ -126,7 +127,25 @@ import { url } from '../lib/site';
           const across = Math.abs(Math.sin(theta - phi));             // 1 on lines running to the throat
           a *= step(0.8, 0.96, across) * step(0.45, 0.75, coh);
         }
-        d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = a;
+        A[i] = a;
+      }
+      // Close the gaps where the rings used to cross: along each inward line, take the brightest value
+      // a few pixels up or down the same line. Only pixels on an inward line get filled.
+      const reach = Math.max(6, Math.round(13 * dpr));
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x, k = i * 4;
+        let best = A[i];
+        const dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        let up = 0, down = 0;
+        for (let t = 1; t <= reach; t++) {
+          const x1 = Math.round(x + ux * t), y1 = Math.round(y + uy * t);
+          const x2 = Math.round(x - ux * t), y2 = Math.round(y - uy * t);
+          if (x1 >= 0 && x1 < W && y1 >= 0 && y1 < H) up = Math.max(up, A[y1 * W + x1]);
+          if (x2 >= 0 && x2 < W && y2 >= 0 && y2 < H) down = Math.max(down, A[y2 * W + x2]);
+        }
+        best = Math.max(best, Math.min(up, down));   // fill only between two pieces of the same line
+        d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = best;
       }
       mctx.putImageData(data, 0, 0);
       ready = true;
@@ -148,14 +167,16 @@ import { url } from '../lib/site';
         p.r -= dt * (p.start / (TRIP_SECONDS * 1000)) * p.v * (0.75 + near * 0.9);
         if (p.r < maxR * 0.04) { spawn(p, 0); continue; }
         const [x, y] = at(p.a, p.r);
-        const [px, py] = at(p.a, p.r + maxR * 0.3);   // the tail, back up the funnel
-        const fade = Math.min(1, p.r / (maxR * 0.1)) * Math.min(1, (p.start - p.r) / (maxR * 0.08));
+        const [px, py] = at(p.a, p.r + maxR * 0.55);   // a long tail, back up the line   // the tail, back up the funnel
+        // Fades in at the rim, then dims gradually on its way down into the throat.
+        const fade = Math.min(1, (p.start - p.r) / (maxR * 0.08)) * Math.pow(Math.max(0, p.r / p.start), 0.8);
         const g = lctx.createLinearGradient(px, py, x, y);
         g.addColorStop(0, 'rgba(150,225,240,0)');
-        g.addColorStop(0.7, `rgba(170,232,245,${0.55 * fade})`);
+        g.addColorStop(0.45, `rgba(160,228,242,${0.35 * fade})`);
+        g.addColorStop(0.85, `rgba(180,236,248,${0.75 * fade})`);
         g.addColorStop(1, `rgba(235,252,255,${fade})`);
         lctx.strokeStyle = g;
-        lctx.lineWidth = (13 + near * 6) * dpr;           // wide enough to catch the nearby grid lines
+        lctx.lineWidth = 13 * dpr;           // wide enough to catch the nearby grid lines
         lctx.beginPath(); lctx.moveTo(px, py); lctx.lineTo(x, y); lctx.stroke();
       }
       // Keep the light only where the grid lines are.
