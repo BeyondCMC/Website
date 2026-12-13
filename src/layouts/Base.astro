@@ -21,7 +21,9 @@ interface Props {
   current?: string;
 }
 const { title, description = '', image, home = false, schema = [], current = '' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// With build format "file", Astro.url.pathname ends in ".html" at build time.
+// The official address must stay the old Wix one (/post/<slug>, no ".html").
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const ogImage = new URL(url(image || 'images/og-default.jpg'), Astro.site);
 ---
 <!doctype html>
