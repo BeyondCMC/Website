@@ -1,5 +1,18 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { statSync } from 'node:fs';
+
+// The cover picture goes into each item as an <enclosure>, so Zapier can post it
+// ("Raw Enclosure Url"). RSS needs the file size, read from public/.
+const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
+function cover(path, site, base) {
+  if (!path) return undefined;
+  const clean = path.replace(/^\//, '');
+  let length = 0;
+  try { length = statSync(`public/${clean}`).size; } catch {}
+  const ext = clean.split('.').pop().toLowerCase();
+  return { url: new URL(`${base}/${clean}`, site).href, length, type: TYPES[ext] || 'image/jpeg' };
+}
 
 // Feeds Zapier (LinkedIn/Facebook sharing) and the Kit "Daily Leaflets" RSS email.
 export async function GET(context) {
@@ -18,6 +31,7 @@ export async function GET(context) {
       link: `${base}/post/${p.data.slug}`,
       author: p.data.author,
       categories: p.data.tags,
+      enclosure: cover(p.data.cover, context.site, base),
     })),
   });
 }
