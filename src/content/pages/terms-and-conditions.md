@@ -12,7 +12,7 @@ Beyond CMC (Raz Eliav), Copenhagen, Denmark. CVR 45271943. [Office@BeyondCMC.com
 
 ### What we collect and why
 
-- **Email signups:** your email address, and your name if you give it, so we can send you the emails you signed up for. Our email tool also records whether emails are opened and which links are clicked. Legal basis: your consent.
+- **Email signups:** your email address, and your name if you give it, so we can send you the emails you signed up for. Our email tool also records whether emails are opened and which links are clicked, so we can see what's useful. You agree to this when you confirm your subscription. Legal basis: your consent.
 - **Course purchases:** your name, email and order details, so we can deliver the course and keep our accounts. Legal basis: our contract with you, and our legal duty to keep accounting records.
 - **Emails you send us:** so we can answer you. Legal basis: our legitimate interest in replying.
 
